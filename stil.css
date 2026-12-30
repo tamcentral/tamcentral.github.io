@@ -46,7 +46,7 @@ nav a:hover{color:#fff;background:var(--kart)}
 .oyun.one .alt{margin-top:0}
 .oyun .dugme{min-height:46px;padding:8px 22px;font-size:15px;background:var(--mor);border-color:var(--mor);color:#fff}
 .oyun .dugme.kapali{background:#262544;border-color:#262544;color:var(--soluk)}
-.kurulum{margin-top:28px;display:grid;grid-template-columns:3fr 2fr;gap:20px}
+.kurulum{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .kurulum>div{background:var(--kart);border-radius:22px;padding:28px 30px 30px}
 .kurulum ol{margin-top:14px;padding-left:22px;display:flex;flex-direction:column;gap:12px;color:#d3d0ee}
 .kurulum li::marker{color:var(--yesil);font-weight:700}
