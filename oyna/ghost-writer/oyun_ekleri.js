@@ -656,7 +656,7 @@
       var lvNum = (ctx.level && ctx.level.num) || 1;
       if (lvNum <= 12) {
         var first = crawl[0];
-        var lbl = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTex('EĞİL [CTRL]', '#ffc400'), transparent: true, depthWrite: false }));
+        var lbl = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTex((window.I18N ? I18N.t('EĞİL') : 'EĞİL'), '#ffc400'), transparent: true, depthWrite: false }));
         lbl.scale.set(2.2, 0.275, 1);
         lbl.position.set(first.x + 0.5, WALL_H + 0.45, first.z + 0.5);
         root.add(lbl);

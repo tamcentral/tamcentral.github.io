@@ -1,0 +1,39 @@
+/* Telefon menüleri: büyük yazı, büyük satır, kaydırılabilir sayfa */
+html.tel #main-menu .mv { width: 100vw !important; height: 100vh; max-height: 100vh; padding: 14px 120px 40px; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; justify-content: flex-start; }
+html.tel #main-menu .mv.on::before, html.tel #main-menu .mv.on::after { content: ''; margin: auto; flex: 0 0 auto; }
+html.tel #main-menu .mv > * { flex-shrink: 0; }
+html.tel #main-menu .mv-title { font-size: 32px; letter-spacing: .1em; margin: 6px 0 6px; } html.tel #main-menu .orn-div { display: none; }
+html.tel #main-menu .mm-list { width: min(620px, 100%); margin: 8px 0; gap: 8px; align-items: stretch; }
+html.tel #main-menu .mi { min-height: 58px; box-sizing: border-box; padding: 6px 18px; font-size: 22px; letter-spacing: .06em; border: 1px solid rgba(150,225,245,.28); border-radius: 10px; background: rgba(4,20,30,.62); color: #eefaff !important; touch-action: pan-y; }
+html.tel #main-menu .mi.basili, html.tel #main-menu .mi:active { background: rgba(0,170,205,.42); border-color: #6ff0ff; }
+html.tel #main-menu .mi > .cur { display: none; } html.tel #main-menu .mi .val { font-size: 21px; }
+html.tel #main-menu .mm-note { font-size: 18px !important; max-width: 640px !important; line-height: 1.4; color: rgba(222,240,250,.85); font-style: normal; font-family: system-ui, Roboto, sans-serif; }
+/* GERİ: hep sol üstte */
+html.tel #main-menu .mi.back { width: auto !important; position: fixed; left: 14px; top: 12px; z-index: 9; margin: 0 !important; min-height: 52px; padding: 0 20px; background: rgba(5,34,48,.95); border-color: rgba(111,240,255,.6); font-size: 18px; } html.tel #main-menu .mi.back .lbl::before { content: '‹ '; }
+/* ana menü */
+html.tel #v-main .crest, html.tel #v-main .mm-game-sub { display: none; } html.tel #v-main .mm-game-title, html.tel #main-menu .mm-game-title-wrap { height: 54px; margin-top: 0; }
+html.tel #v-main .mm-list { width: 470px; gap: 7px; } html.tel #v-main .mi { min-height: 54px; font-size: 22px; padding: 4px 18px; }
+/* değer satırları: yazı solda, büyük − ve + sağda */
+html.tel #main-menu .mi:has(.arw) { justify-content: space-between; } html.tel #main-menu .mi:has(.arw) .val { display: flex; align-items: center; margin: 0; }
+html.tel #main-menu .mi .arw { display: flex; align-items: center; justify-content: center; width: 66px; height: 50px; padding: 0; margin: 0; font-size: 0; opacity: 1; border-radius: 9px; background: rgba(0,130,165,.5); border: 1px solid rgba(111,240,255,.55); }
+html.tel #main-menu .mi .arw::before { content: '+'; font: bold 32px/1 system-ui, Roboto, sans-serif; color: #fff; } html.tel #main-menu .mi .arw[data-d="-1"]::before { content: '−'; }
+html.tel #main-menu .mi:has(.arw) .val > span { min-width: 150px; text-align: center; } html.tel #v-set-game .mm-list, html.tel #v-set-gfx .mm-list { width: min(740px, 100%); }
+html.tel #main-menu .mi:not(:has(.arw)):has(.val) { justify-content: space-between; }
+/* grafik */
+html.tel #v-set-gfx .gfx-row { flex-direction: column-reverse; gap: 10px; width: 100%; } html.tel #v-set-gfx .gfx-side { display: contents; } html.tel #v-set-gfx .gfx-prev-box { display: none; }
+html.tel #v-set-gfx .gbench { order: 3; width: min(740px, 100%); } html.tel #v-set-gfx .gfx-bench-res { order: 2; font-size: 17px !important; max-width: 700px; text-align: center; } html.tel #v-set-gfx .gfx-list { order: 1; } html.tel #v-set-gfx .mi[data-k="preset"] { display: none; }
+#tel-hazir { width: min(740px, 100%); } #tel-hazir div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; } #tel-hazir button { min-height: 76px; font: bold 19px system-ui, Roboto, sans-serif; color: #eafcff; background: rgba(5,30,44,.85); border: 1px solid rgba(111,240,255,.4); border-radius: 11px; } #tel-hazir button.on { background: #6ff0ff; color: #02131a; }
+#tel-hazir small { display: block; font-weight: normal; font-size: 14px; opacity: .8; margin-top: 3px; } #tel-hazir p { font: 17px/1.4 system-ui, Roboto, sans-serif; text-align: center; color: #cfe6ef; margin: 4px 0 10px; }
+/* kontroller */
+html.tel #tel-ayar { width: min(680px, 100%); gap: 10px; margin: 6px 0; } html.tel #tel-ayar .ta-y { max-width: none; font: 19px/1.4 system-ui, Roboto, sans-serif; } html.tel #tel-ayar button { width: 100%; min-height: 62px; align-items: center; font: bold 20px system-ui, Roboto, sans-serif; letter-spacing: .03em; border-radius: 10px; }
+/* kayıtlar */
+html.tel #main-menu .slot { min-height: 74px; background: none; border: 0; padding: 0; } html.tel #main-menu .slot-agent .nm { font-size: 18px; } html.tel #main-menu .slot-agent .cn { font-size: 14px; } html.tel #main-menu .slot-r .deck { font-size: 18px; } html.tel #main-menu .slot-r .pt { font-size: 15px; } html.tel #main-menu .slot.empty .slot-fill { font-size: 21px; }
+html.tel #main-menu .clear { visibility: visible !important; min-height: 54px; font-size: 16px; padding: 8px 14px; color: #ffb3b3; }
+/* yetenek ağacı, başarımlar, günlük görev */
+html.tel #v-upgrades .upg-tree { width: 100% !important; gap: 12px; } html.tel #main-menu #v-upgrades { padding-left: 24px; padding-right: 24px; } html.tel #v-upgrades .upg-col { flex: 1; gap: 8px; } html.tel #v-upgrades .upg-hd { font-size: 17px; letter-spacing: .15em; }
+html.tel #main-menu #v-upgrades .upg-col .mi { font-size: 17px; min-height: 72px; justify-content: center; } html.tel #v-upgrades .upg-col .mi .lbl { min-width: 0; text-align: center; white-space: normal; } html.tel #v-upgrades .upg-col .mi .val { min-width: 0; text-align: center; font-size: 17px; } html.tel #v-upgrades .upg-bonus { font: 14px/1.35 system-ui, Roboto, sans-serif; max-width: none; color: #a8bcc8; } html.tel #v-upgrades .upg-col .mi.reqlock { opacity: .6; }
+html.tel #v-achievements .ach-grid { grid-template-columns: 1fr 1fr; width: 100%; max-height: none; overflow: visible; -webkit-mask: none; mask: none; gap: 10px; } html.tel #v-achievements .ach { font: 16px/1.35 system-ui, Roboto, sans-serif; padding: 12px 14px; color: #b9ccd6; } html.tel #v-achievements .ach b { font-size: 18px; color: #e4f2f8; }
+html.tel #v-daily .dly-card { width: 560px; } html.tel #v-daily .dly-date { font-size: 16px; letter-spacing: .1em; } html.tel #v-daily .dly-deck { font-size: 25px; } html.tel #v-daily .dly-row { font-size: 18px; letter-spacing: .06em; } html.tel #v-daily .dly-note { font: 15px/1.4 system-ui, Roboto, sans-serif; color: #aebbc6; }
+html.tel #v-set-gfx .gbench { margin: 10px 0 0; } html.tel #v-set-gfx .gfx-bench-res { font-family: system-ui, Roboto, sans-serif !important; }
+html.tel #main-menu .mm-foot-r { display: none; }
+html.tel #main-menu .mi.back .lbl { min-width: 0 !important; }

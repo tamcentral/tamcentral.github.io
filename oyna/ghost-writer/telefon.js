@@ -27,7 +27,6 @@
     [/eğil \(\[CTRL\]\)/g, '[EĞİL]', ''], [/crouch \(\[CTRL\]\)/g, '', 'tap [CROUCH]'],
     [/EĞİL \[CTRL\]/g, 'EĞİL', ''], [/CROUCH \[CTRL\]/g, '', 'CROUCH'],
     [/YEM \[Q\]/g, 'YEM', ''], [/DECOY \[Q\]/g, '', 'DECOY'], [/RADAR \[M\]/g, 'RADAR', 'RADAR'], [/HOLOGRAM \[1\]/g, 'HOLOGRAM', 'HOLOGRAM'],
-    [/\[SHIFT\] ile koş/g, 'Çubuğu sonuna kadar iterek koş', ''], [/run with \[SHIFT\]/g, '', 'run by pushing the stick all the way'],
     [/\[M\] izle/g, 'izle', ''], [/on the radar \[M\]/g, '', 'on the radar'],
     [/üstünde \[E\] işareti çıkar/g, 'üstünde işaret çıkar', ''], [/an \[E\] marker appears/g, '', 'a marker appears'],
     [/tuşuna basılı tut\b/g, 'düğmesine basılı tut', ''], [/tuş(u|una) (ile|basarak)/g, 'düğmesi ile', ''], [/tuşuna basılı tutarak/g, 'düğmesine basılı tutarak', ''],
@@ -85,17 +84,19 @@
     etk: '<path d="M12 3v7M12 14v.01M5 20c1-4 4-6 7-6s6 2 7 6"/><circle cx="12" cy="12" r="9"/>', yem: '<circle cx="12" cy="12" r="3"/><path d="M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12"/>', emp: '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
     siper: '<path d="M5 3v18M9 8v12M9 8l5-3v15"/><circle cx="17" cy="7" r="2"/>', kablo: '<path d="M7 3v5M13 3v5M5 8h10v3a5 5 0 0 1-10 0zM10 16v2a3 3 0 0 0 6 0v-3a2.5 2.5 0 0 1 5 0v6"/>', nefes: '<path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3"/>',
     birak: '<path d="M12 3v11M7 10l5 5 5-5M4 20h16"/>', hava: '<path d="M4 6h6M14 6h6M7 6v4M17 6v4M7 10h10l-2 5H9z"/>', yer: '<rect x="4" y="8" width="16" height="7" rx="2"/><circle cx="8" cy="18" r="2"/><circle cx="16" cy="18" r="2"/>',
+    kos: '<circle cx="15" cy="4.5" r="2.1"/><path d="M4 11l5-3 4 2-2 5 4 2v5M11 15l-3 4H4M13 10l3 3 4-1"/>', cubuk: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 5.5v1M12 17.5v1M5.5 12h1M17.5 12h1"/>', kaydir: '<path d="M3 8h18M7 4L3 8l4 4M17 4l4 4-4 4M12 21v-7M9.5 16l2.5-2 2.5 2"/>',
     dur: '<path d="M8 5v14M16 5v14"/>', radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/>', kam: '<rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3"/>', foto: '<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>'
   };
   // k: basılınca açılan oyun tuşu, s: ne zaman görünür
   var DUG = [
-    { id: 'eylem', k: 'f', tr: 'EYLEM', en: 'ACTION' }, { id: 'egil', tr: 'EĞİL', en: 'CROUCH', f: function () { player.crouchToggle = !player.crouchToggle; } },
+    { id: 'eylem', k: 'f', tr: 'EYLEM', en: 'ACTION' }, { id: 'egil', tr: 'EĞİL', en: 'CROUCH', f: function () { if (kosu) kosAyar(false); player.crouchToggle = !player.crouchToggle; } },
+    { id: 'kos', tr: 'KOŞ', en: 'RUN', f: function () { kosAyar(!kosu); } },
     { id: 'kay', k: ' ', tr: 'KAY', en: 'DASH' }, { id: 'etk', k: 'e', tr: 'ETKİSİZ', en: 'TAKEDOWN' }, { id: 'yem', k: 'q', tr: 'YEM', en: 'DECOY' }, { id: 'emp', k: 'x', tr: 'EMP', en: 'EMP' },
-    { id: 'siper', k: '#siper', tr: 'SİPER', en: 'COVER', s: function () { return unlocked('siper'); } }
+    { id: 'siper', k: '#siper', tr: 'SİPER', en: 'COVER', s: function () { return unlocked('siper'); } },
+    { id: 'nefes', k: '#nefes', tr: 'NEFES', en: 'BREATH', s: function () { return unlocked('nefes'); } }
   ];
   var EK = [
     { id: 'kablo', k: '#kablo', tr: 'KABLO', en: 'CABLE', s: function () { return !!kbNear() && !scout; } },
-    { id: 'nefes', k: '#nefes', tr: 'NEFES', en: 'BREATH', s: function () { return unlocked('nefes') && !scout; } },
     { id: 'birak', k: '#drop', tr: 'BIRAK', en: 'DROP', s: function () { return !!player.heavy && !scout; } },
     { id: 'hava', k: '#kesifHava', tr: 'HAVA', en: 'AIR', s: function () { return scout ? scout.kind === 'hava' : scoutAvailable('hava'); } },
     { id: 'yer', k: '#kesifYer', tr: 'YER', en: 'GROUND', s: function () { return scout ? scout.kind === 'yer' : scoutAvailable('yer'); } }
@@ -129,18 +130,18 @@
   function bas(k, on) { keys[k] = on; }
   function birak() {   // bütün parmakları ve tuşları bırak
     Object.keys(parmak).forEach(function (id) { var p = parmak[id]; if (p.d) { p.d.el.classList.remove('bas'); if (p.d.k) bas(p.d.k, false); } if (p.sl) keys[p.sl] = false; });
-    parmak = {}; joyId = null; jx = jy = 0; if (kosu) { kosu = false; keys['shift'] = false; }
+    parmak = {}; joyId = null; jx = jy = 0; if (kosu) kosAyar(false);
     if (cubuk) { cubuk.classList.remove('on', 'kos'); cubuk.style.left = cubuk.style.top = ''; top_.style.transform = ''; }
   }
   function oyunda() {
     return !!level && engineReady && !isPaused && !cinematicOpen && !window.__bench && !document.getElementById('main-menu') && !document.getElementById('loading-screen-overlay') && !(typeof trailer !== 'undefined' && trailer.on);
   }
-  var R = 62;
+  function kosAyar(v) { kosu = v; keys['shift'] = v; if (v) player.crouchToggle = false; var k = dugmeler.filter(function (d) { return d.id === 'kos'; })[0]; if (k) k.el.classList.toggle('acik', v); if (cubuk) cubuk.classList.toggle('kos', v); }
+  var R = 80;
   function joyOynat(x, y) {
     var dx = x - joyM[0], dy = y - joyM[1], m = Math.hypot(dx, dy), r = R * AY.boy / 100;
     var kes = Math.min(1, m / r); jx = m ? dx / m * kes : 0; jy = m ? dy / m * kes : 0; if (kes < 0.2) jx = jy = 0;
-    var yk = m > r * (kosu ? 1.12 : 1.3); if (yk !== kosu) { kosu = yk; keys['shift'] = yk; cubuk.classList.toggle('kos', yk); if (yk) titre(10); }
-    var g = Math.min(m, r * (yk ? 1.25 : 1)); top_.style.transform = 'translate(' + (m ? dx / m * g : 0) + 'px,' + (m ? dy / m * g : 0) + 'px)';
+    var g = Math.min(m, r); top_.style.transform = 'translate(' + (m ? dx / m * g : 0) + 'px,' + (m ? dy / m * g : 0) + 'px)';
   }
   function basla(e) {
     if (!aktif) return;
@@ -187,27 +188,33 @@
     for (var i = 0; i < e.changedTouches.length; i++) {
       var t = e.changedTouches[i], p = parmak[t.identifier]; if (!p) continue; delete parmak[t.identifier];
       if (p.foto) fotoM = 0;
-      if (p.joy) { joyId = null; jx = jy = 0; if (kosu) { kosu = false; keys['shift'] = false; } cubuk.classList.remove('on', 'kos'); cubuk.style.left = cubuk.style.top = ''; top_.style.transform = ''; }
+      if (p.joy) { joyId = null; jx = jy = 0; if (kosu) kosAyar(false); cubuk.classList.remove('on', 'kos'); cubuk.style.left = cubuk.style.top = ''; top_.style.transform = ''; }
       var k = p.d ? p.d.k : p.sl; if (p.d) p.d.el.classList.remove('bas');
       // çok kısa dokunuşta da oyun tuşu en az bir kare görsün
       if (k) { var kal = Math.max(0, 70 - (performance.now() - p.t)); if (kal) setTimeout(function (q) { keys[q] = false; }, kal, k); else keys[k] = false; }
       if (aktif) e.preventDefault();
     }
   }
-  var say = 0;
+  var hedef = null, say = 0, IC2 = {};
+  function bul(id) { return (IC2[id] = IC2[id] || dugmeler.filter(function (d) { return d.id === id; })[0]).el; }
+  window.__telIco = function (id) { return '<svg viewBox="0 0 24 24">' + (ICO[id] || '') + '</svg>'; };
+  window.__telDug = function (id) { var d = dugmeler.filter(function (q) { return q.id === id; })[0]; return d && d.el; };
+  window.__telHedef = function (id) { if (id === hedef) return; hedef = id || null; cubuk.classList.toggle('cagir', id === 'cubuk'); document.body.classList.toggle('tel-kaydir', id === 'kaydir'); };
   function dongu() {
     requestAnimationFrame(dongu);
     var o = oyunda();
     if (o !== aktif) { aktif = o; if (!o) birak(); document.body.classList.toggle('tel-oyun', o); if (o) adlar(); }
     if (!aktif || ++say % 10) return;
     document.body.classList.toggle('tel-kesif', !!scout);
-    DUG.concat(EK).forEach(function (d) { var g = !d.s || !!d.s(); if (g !== d.g) { d.g = g; d.el.style.display = g ? '' : 'none'; } });
+    dugmeler.forEach(function (d) { var g = (!d.s || !!d.s()) && (!window.__egt || __egt.acik(d.id) || d.id === 'dur'); if (g !== d.g) { d.g = g; d.el.style.display = g ? '' : 'none'; } });
     var ip = (document.getElementById('ctx-hint') || {}).textContent || '', cx = document.getElementById('ctx-hint'), gorunur = cx && cx.classList.contains('on');
     var dil = en() ? 'en' : 'tr';
-    dugmeler.forEach(function (d) { d.el.classList.toggle('cagir', !!(gorunur && ip.indexOf('[' + d[dil] + ']') >= 0)); });
-    DUG[1].el.classList.toggle('acik', !!player.crouching); DUG[2].el.classList.toggle('bekle', player.dashCooldown > 0); DUG[5].el.classList.toggle('bekle', player.empCooldown > 0);
-    DUG[6].el.classList.toggle('acik', typeof cover !== 'undefined' && !!cover);
-    EK[3].el.classList.toggle('acik', !!scout && scout.kind === 'hava'); EK[4].el.classList.toggle('acik', !!scout && scout.kind === 'yer');
+    dugmeler.forEach(function (d) { d.el.classList.toggle('cagir', hedef === d.id || !!(gorunur && ip.indexOf('[' + d[dil] + ']') >= 0)); });
+    ['yem', 'emp'].forEach(function (k) { document.body.classList.toggle('yok-' + k, !!window.__egt && !__egt.acik(k)); }); document.body.classList.toggle('yok-kay', !!window.__egt && !__egt.acik('kay'));
+    var T = function (id, c, v) { bul(id).classList.toggle(c, !!v); };
+    T('egil', 'acik', player.crouching); T('kay', 'bekle', player.dashCooldown > 0); T('emp', 'bekle', player.empCooldown > 0); T('siper', 'acik', typeof cover !== 'undefined' && cover);
+    if (kosu && (player.exhausted || player.heavy)) kosAyar(false);
+    T('hava', 'acik', scout && scout.kind === 'hava'); T('yer', 'acik', scout && scout.kind === 'yer');
   }
 
   // ---- Android geri tuşu / arka plan ----
@@ -215,6 +222,7 @@
   window.__tel = {
     geri: function () {
       try {
+        var ust = document.querySelector('#tel-rehber.on, #tel-kart.on, #tel-giris.on, #tel-son.on'); if (ust) { if (ust.id === 'tel-giris') ust.querySelector('.gr-atla').click(); else if (ust.id !== 'tel-son') ust.querySelector('button').click(); return 'tamam'; }
         var m = document.getElementById('main-menu'), ed = document.querySelector('#map-editor.on');
         if (ed) { ed.querySelector('[data-a="close"]').click(); return 'tamam'; }
         if (m && getComputedStyle(m).display !== 'none') { if (document.querySelector('#v-main.on') && !document.querySelector('#mm-story.on, #mm-seal')) return 'cik'; var gb = document.querySelector('#mm-story.on') ? null : document.querySelector('.mv.on .mi.back'); if (gb) gb.click(); else kac(); return 'tamam'; }
@@ -240,13 +248,14 @@
     v.insertBefore(k, v.querySelector('.mi.back') || null);
     function ciz() {
       var E = en();
-      k.innerHTML = '<div class="ta-y">' + (E ? 'Left side: walk (push the stick all the way to run). Right side: swipe to look around.' : 'Sol taraf: yürü (çubuğu sonuna kadar itersen koşar). Sağ taraf: kaydırarak etrafına bak.') + '</div>' +
-        '<button type="button" data-i="boy">' + (E ? 'BUTTON SIZE' : 'DÜĞME BOYUTU') + '<b>%' + AY.boy + '</b></button><button type="button" data-i="sol">' + (E ? 'LEFT-HANDED' : 'SOLAK DÜZENİ') + '<b>' + (AY.sol ? (E ? 'ON' : 'AÇIK') : (E ? 'OFF' : 'KAPALI')) + '</b></button>' +
+      k.innerHTML = '<div class="ta-y">' + (E ? 'Left side: walk. Right side: swipe to look around.' : 'Sol taraf: yürü. Sağ taraf: kaydırarak etrafına bak.') + '</div>' +
+        '<button type="button" data-i="reh">' + (E ? 'WHAT DO THE BUTTONS DO?' : 'TUŞLAR NE YAPAR?') + '<b>›</b></button><button type="button" data-i="boy">' + (E ? 'BUTTON SIZE' : 'DÜĞME BOYUTU') + '<b>%' + AY.boy + '</b></button><button type="button" data-i="sol">' + (E ? 'LEFT-HANDED' : 'SOLAK DÜZENİ') + '<b>' + (AY.sol ? (E ? 'ON' : 'AÇIK') : (E ? 'OFF' : 'KAPALI')) + '</b></button>' +
         '<button type="button" data-i="tit">' + (E ? 'VIBRATION' : 'TİTREŞİM') + '<b>' + (AY.tit ? (E ? 'ON' : 'AÇIK') : (E ? 'OFF' : 'KAPALI')) + '</b></button>';
     }
     k.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; e.stopPropagation(); var i = b.dataset.i;
-      if (i === 'boy') { var o = [80, 90, 100, 115, 130]; AY.boy = o[(o.indexOf(AY.boy) + 1) % o.length]; ls('tel_boy', String(AY.boy)); }
+      if (i === 'reh') { __egt.rehber(false); return; }
+      if (i === 'boy') { var o = [80, 90, 100, 110, 120]; AY.boy = o[(o.indexOf(AY.boy) + 1) % o.length]; ls('tel_boy', String(AY.boy)); }
       if (i === 'sol') { AY.sol = !AY.sol; ls('tel_sol', AY.sol ? '1' : '0'); }
       if (i === 'tit') { AY.tit = !AY.tit; ls('tel_tit', AY.tit ? '1' : '0'); titre(30); }
       ayarla(); ciz();
@@ -254,8 +263,25 @@
     ciz(); new MutationObserver(ciz).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
+  // ---- GRAFİK ekranı: üstte dört büyük hazır ayar ----
+  function grafikEkrani() {
+    var v = document.getElementById('v-set-gfx'), sira = v && v.querySelector('.gfx-row'); if (!sira) return;
+    var k = document.createElement('div'); k.id = 'tel-hazir'; k.setAttribute('data-noi18n', ''); v.insertBefore(k, sira);
+    var ad = [['ÇOK DÜŞÜK', 'en akıcı', 'VERY LOW', 'smoothest'], ['DÜŞÜK', 'akıcı', 'LOW', 'smooth'], ['ORTA', 'dengeli', 'MEDIUM', 'balanced'], ['YÜKSEK', 'en güzel', 'HIGH', 'prettiest']];
+    function ciz() {
+      var p = window.GameExtras && GameExtras.gfx ? GameExtras.gfx.preset : -1, E = en(), h = '<p>' + (E ? 'Pick one. If the game stutters, choose a lower one.' : 'Birini seç. Oyun kasıyorsa daha düşüğünü seç.') + '</p><div>' + ad.map(function (a, i) { return '<button type="button" data-p="' + i + '" class="' + (p === i ? 'on' : '') + '">' + a[E ? 2 : 0] + '<small>' + a[E ? 3 : 1] + '</small></button>'; }).join('') + '</div>';
+      if (k.__h !== h) { k.__h = h; k.innerHTML = h; }
+    }
+    k.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return; e.stopPropagation(); GameExtras.applyPreset(Number(b.dataset.p));
+      var o = v.querySelector('[data-k="fps"] .arw'); if (o) { o.click(); o.click(); }   // ekrandaki değerleri tazele
+      ciz();
+    });
+    ciz(); setInterval(function () { if (v.classList.contains('on')) ciz(); }, 300);
+  }
+
   window.addEventListener('load', function () {
-    kur(); ayarEkrani();
+    kur(); ayarEkrani(); grafikEkrani();
     var sh = document.querySelector('#mm-seal .seal-hint');   // takma ad ekranı: ENTER yerine düğme
     if (sh) { sh.textContent = en() ? 'CONTINUE' : 'DEVAM'; sh.addEventListener('click', function (e) { e.stopPropagation(); if (document.activeElement) document.activeElement.blur(); window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true, cancelable: true })); }); }
     padText = telText;                                    // mesaj ve ipuçları
@@ -273,6 +299,14 @@
         var t = e.changedTouches[0]; (i === 2 ? window : c).dispatchEvent(new MouseEvent(['mousedown', 'mousemove', 'mouseup'][i], { clientX: t.clientX, clientY: t.clientY, button: 0, bubbles: true }));
       }, { passive: false });
     });
+    var db = null;
+    document.addEventListener('touchstart', function (e) { var h = e.target.closest && e.target.closest('#main-menu .mi, #main-menu .clear, #main-menu button'); db = h && e.touches.length === 1 ? { h: e.target, x: e.touches[0].clientX, y: e.touches[0].clientY } : null; if (h) h.classList.add('basili'); }, { passive: true });
+    document.addEventListener('touchcancel', function () { db = null; document.querySelectorAll('.basili').forEach(function (q) { q.classList.remove('basili'); }); }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      document.querySelectorAll('.basili').forEach(function (q) { q.classList.remove('basili'); });
+      var b = db; db = null; if (!b || !document.contains(b.h)) return; var t = e.changedTouches[0]; if (Math.hypot(t.clientX - b.x, t.clientY - b.y) > 26) return;
+      if (e.cancelable) e.preventDefault(); titre(8); b.h.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: t.clientX, clientY: t.clientY }));
+    }, { passive: false });
     document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     dongu();
   });

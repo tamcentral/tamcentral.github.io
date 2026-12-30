@@ -1656,7 +1656,9 @@
 
   <!-- three.js artık oyun klasöründen yüklenir (internet yoksa da çalışır); dosya yoksa CDN yedeği -->
   <link rel="stylesheet" href="./telefon.css">
+  <link rel="stylesheet" href="./menu.css">
   <script src="./telefon.js"></script>
+  <script src="./egitim.js"></script>
   <script src="./three.min.js?v=202612130022"></script>
   <script>if (!window.THREE) document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');</script>
   <script src="./levels.js?v=202612241900"></script>
@@ -6875,7 +6877,7 @@
         if (stepAudioTimer === null) stepAudioTimer = stepK;
         if (stepK !== stepAudioTimer) {
           stepAudioTimer = stepK;
-          let radius = (player.running ? 4.6 : (player.crouching ? 0.85 : 2.3)) * D.noise * Math.pow(0.85, upg('sessiz'));
+          let radius = (player.running ? 3.9 : (player.crouching ? 0.6 : 1.4)) * (GameExtras.difficultyIdx === 0 ? 0.8 : 1) * D.noise * Math.pow(0.85, upg('sessiz'));
           if (loudNow) radius = Math.max(radius, 4.2 * D.noise);
           if (cover) radius *= cover.v ? 0.22 : 0;   // sırtı duvarda: çok sessiz
           if (silentActive()) radius *= 0.3;   // sessizlik modülü
@@ -6929,7 +6931,7 @@
       // Doluluk = gerçek duyulma mesafesi (zorluk ve "sessiz adımlar" yükseltmesi dahil).
       const loudHud = performance.now() < (player._loudUntil || 0);
       const nk = D.noise * Math.pow(0.85, upg('sessiz'));
-      const baseNoise = !isMoving ? 0 : (player.running ? 0.55 : (player.crouching ? 0.06 : 0.26)) * nk;
+      const baseNoise = !isMoving ? 0 : (player.running ? 0.5 : (player.crouching ? 0.04 : 0.14)) * nk;
       noiseLevel = Math.max(baseNoise, noiseLevel - dt * 1.4);
       if (loudHud) noiseLevel = Math.max(noiseLevel, 0.9);
       let noiseLevelText, noiseColor;

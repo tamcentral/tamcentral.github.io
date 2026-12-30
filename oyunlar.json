@@ -1,5 +1,5 @@
 {
-  "uygulama": { "surum": "1.0.2", "androidSurum": "1.0.1", "pc": "indir/TAM-Central.exe", "android": "indir/TAM-Central.apk" },
+  "uygulama": { "surum": "1.0.3", "androidSurum": "1.0.2", "pc": "indir/TAM-Central.exe", "android": "indir/TAM-Central.apk" },
   "oneCikan": "market-simulator",
   "oyunlar": [
     {"id": "market-simulator", "iphone": "oyna/market-simulator/", "ad": "Market Simulator", "tur": "3D işletme", "aciklama": "Dükkânını büyüt, mahallenin en büyük marketini kur!", "kapak": "kapak/market.jpg",
@@ -16,7 +16,7 @@
       "android": {"surum": "0.8", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/HUZUR-APARTMANI.apk", "paket": "com.huzur.apartmani", "sha256": "2c51d2ebccbc187cef8380b09fb7c26e32a4c7b4eef1680427fce2a4e84ab206", "demo": ""} },
     {"id": "ghost-writer", "iphone": "oyna/ghost-writer/", "ad": "Ghost-Writer", "tur": "3D gizlilik", "aciklama": "Uzay istasyonuna sız, görünmeden kaç.", "kapak": "kapak/ghost.jpg",
       "pc": {"surum": "1.1.1", "indir": "https://github.com/tamcentral/tamcentral.github.io/releases/download/oyunlar/GHOST-WRITER.zip", "sha256": "86bd7077cd11c4da7052e42db0baa6661355f62b1060c8bee77ff174e8013294", "demo": ""},
-      "android": {"surum": "1.0.0", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/GHOST-WRITER.apk", "paket": "com.tamstudiens.ghostwriter", "sha256": "da0bff58812dd5f86abc4dfcf5e6cbfbde52c657813dc5df5bf9eedca25073d6", "demo": ""} },
+      "android": {"surum": "1.1.0", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/GHOST-WRITER.apk", "paket": "com.tamstudiens.ghostwriter", "sha256": "4604c015862be0e4848fef734bd8f52498ab29d540335b4c49f60b98cc4d4414", "demo": ""} },
     {"id": "pc-tamir", "ad": "PC Tamir", "tur": "Tamir oyunu", "aciklama": "Bilgisayar tamir etme oyunumuz, yakında!", "kapak": "", "yakinda": true,
       "pc": {"surum": "", "indir": "", "demo": ""},
       "android": {"surum": "", "indir": "", "demo": ""} }
