@@ -27,6 +27,8 @@ nav a:hover{color:#fff;background:var(--kart)}
 .dugme.ana{min-height:64px;padding-inline:38px;font-size:20px;font-weight:700;background:var(--yesil);border-color:var(--yesil);color:#10240a}
 .dugme.kapali{color:var(--soluk);border-style:dashed;cursor:default}
 .dugme.ana.kapali{background:var(--kart);border-color:#4a4778;color:#fff;font-size:18px}
+.dugme.ana.guncel{background:transparent;color:var(--yesil);cursor:default}
+.dugme.ana.guncel::before{content:"";width:9px;height:17px;margin:-5px 14px 0 0;border:solid;border-width:0 4px 4px 0;transform:rotate(45deg)}
 .not{font-size:15px;color:var(--soluk)}
 .ekran{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #34325a}
 #oyunlar,#kurulum{padding-bottom:104px}
