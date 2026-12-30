@@ -12,7 +12,7 @@
       "pc": {"surum": "2.1", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/SONSUZ-FRAKTAL.zip", "sha256": "3ce229f8f6e9dc19a8f94cc8c89c22c3147877557f543c711fab5f0298ff6dd1", "demo": ""},
       "android": {"surum": "2.1", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/SONSUZ-FRAKTAL.apk", "paket": "com.sonsuzfraktal.oyun", "sha256": "6f68e06fbbf167ab51e2b1700f791cdc39b47fdc149666250feb66d5b9d12390", "demo": ""} },
     {"id": "huzur-apartmani", "ad": "Huzur Apartmanı", "tur": "3D korku", "aciklama": "Bir kapıcının yedi gecesi.", "kapak": "kapak/huzur.jpg",
-      "pc": {"surum": "0.7", "indir": "", "demo": ""},
+      "pc": {"surum": "0.8", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/HUZUR-APARTMANI.zip", "sha256": "4e9e9f5994f0089408e030201ad42e14c4487e055bafe844f5f685de9824d052", "demo": ""},
       "android": {"surum": "", "indir": "", "demo": ""} },
     {"id": "ghost-writer", "ad": "Ghost-Writer", "tur": "3D gizlilik", "aciklama": "Uzay istasyonuna sız, görünmeden kaç.", "kapak": "kapak/ghost.jpg",
       "pc": {"surum": "1.1.1", "indir": "https://github.com/tamcentral/tamcentral.github.io/releases/download/oyunlar/GHOST-WRITER.zip", "sha256": "86bd7077cd11c4da7052e42db0baa6661355f62b1060c8bee77ff174e8013294", "demo": ""},
