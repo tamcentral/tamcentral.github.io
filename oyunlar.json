@@ -1,10 +1,10 @@
 {
-  "uygulama": { "surum": "1.0.1", "androidSurum": "1.0.1", "pc": "indir/TAM-Central.exe", "android": "indir/TAM-Central.apk" },
+  "uygulama": { "surum": "1.0.2", "androidSurum": "1.0.1", "pc": "indir/TAM-Central.exe", "android": "indir/TAM-Central.apk" },
   "oneCikan": "market-simulator",
   "oyunlar": [
     {"id": "market-simulator", "ad": "Market Simulator", "tur": "3D işletme", "aciklama": "Dükkânını büyüt, mahallenin en büyük marketini kur!", "kapak": "kapak/market.jpg",
-      "pc": {"surum": "1.0", "indir": "", "demo": ""},
-      "android": {"surum": "", "indir": "", "demo": ""} },
+      "pc": {"surum": "1.0", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/MARKET-SIMULATOR.zip", "sha256": "10e2031a6350b7e93c3e631754aa3c78814cd912ceb70bd692164b9f2526df72", "demo": ""},
+      "android": {"surum": "1.1", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/MARKET-SIMULATOR.apk", "paket": "com.marketkur.oyun", "sha256": "094bf3779e6e2a1824dde6c80d28c6a8a38ce5ddfe7a25ed2b585f1d67e3f56b", "demo": ""} },
     {"id": "pati-kargo", "ad": "Pati Kargo", "tur": "Bulmaca", "aciklama": "Kolileri doğru kamyona yükle.", "kapak": "kapak/pati.jpg",
       "pc": {"surum": "0.1", "indir": "", "demo": ""},
       "android": {"surum": "", "indir": "", "demo": ""} },
