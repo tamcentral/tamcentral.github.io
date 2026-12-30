@@ -1,5 +1,5 @@
 {
-  "uygulama": { "surum": "1.0.3", "androidSurum": "1.0.2", "pc": "indir/TAM-Central.exe", "android": "indir/TAM-Central.apk" },
+  "uygulama": { "surum": "1.0.3", "androidSurum": "1.0.3", "pc": "indir/TAM-Central.exe", "android": "indir/TAM-Central.apk" },
   "oneCikan": "market-simulator",
   "oyunlar": [
     {"id": "market-simulator", "iphone": "oyna/market-simulator/", "ad": "Market Simulator", "tur": "3D işletme", "aciklama": "Dükkânını büyüt, mahallenin en büyük marketini kur!", "kapak": "kapak/market.jpg",
