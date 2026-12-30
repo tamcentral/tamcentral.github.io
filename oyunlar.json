@@ -1,5 +1,5 @@
 {
-  "uygulama": { "surum": "1.0.0", "pc": "indir/TAM-Central.exe", "android": "indir/TAM-Central.apk" },
+  "uygulama": { "surum": "1.0.1", "androidSurum": "1.0.1", "pc": "indir/TAM-Central.exe", "android": "indir/TAM-Central.apk" },
   "oneCikan": "market-simulator",
   "oyunlar": [
     {"id": "market-simulator", "ad": "Market Simulator", "tur": "3D işletme", "aciklama": "Dükkânını büyüt, mahallenin en büyük marketini kur!", "kapak": "kapak/market.jpg",
@@ -16,7 +16,7 @@
       "android": {"surum": "", "indir": "", "demo": ""} },
     {"id": "ghost-writer", "ad": "Ghost-Writer", "tur": "3D gizlilik", "aciklama": "Uzay istasyonuna sız, görünmeden kaç.", "kapak": "kapak/ghost.jpg",
       "pc": {"surum": "1.1.1", "indir": "", "demo": ""},
-      "android": {"surum": "", "indir": "", "demo": ""} },
+      "android": {"surum": "1.0.0", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/GHOST-WRITER.apk", "paket": "com.tamstudiens.ghostwriter", "sha256": "da0bff58812dd5f86abc4dfcf5e6cbfbde52c657813dc5df5bf9eedca25073d6", "demo": ""} },
     {"id": "pc-tamir", "ad": "PC Tamir", "tur": "Tamir oyunu", "aciklama": "Bilgisayar tamir etme oyunumuz, yakında!", "kapak": "", "yakinda": true,
       "pc": {"surum": "", "indir": "", "demo": ""},
       "android": {"surum": "", "indir": "", "demo": ""} }
