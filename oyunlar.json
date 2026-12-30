@@ -1,0 +1,24 @@
+{
+  "uygulama": { "surum": "1.0.0", "pc": "indir/TAM-Central.exe", "android": "" },
+  "oneCikan": "market-simulator",
+  "oyunlar": [
+    {"id": "market-simulator", "ad": "Market Simulator", "tur": "3D işletme", "aciklama": "Dükkânını büyüt, mahallenin en büyük marketini kur!", "kapak": "kapak/market.jpg",
+      "pc": {"surum": "1.0", "indir": "", "demo": ""},
+      "android": {"surum": "", "indir": "", "demo": ""} },
+    {"id": "pati-kargo", "ad": "Pati Kargo", "tur": "Bulmaca", "aciklama": "Kolileri doğru kamyona yükle.", "kapak": "kapak/pati.jpg",
+      "pc": {"surum": "0.1", "indir": "", "demo": ""},
+      "android": {"surum": "", "indir": "", "demo": ""} },
+    {"id": "sonsuz-fraktal", "ad": "Sonsuz Fraktal", "tur": "2D macera / RPG", "aciklama": "Zamanın parçalarını birleştir.", "kapak": "kapak/fraktal.jpg",
+      "pc": {"surum": "2.1", "indir": "", "demo": ""},
+      "android": {"surum": "", "indir": "", "demo": ""} },
+    {"id": "huzur-apartmani", "ad": "Huzur Apartmanı", "tur": "3D korku", "aciklama": "Bir kapıcının yedi gecesi.", "kapak": "kapak/huzur.jpg",
+      "pc": {"surum": "0.7", "indir": "", "demo": ""},
+      "android": {"surum": "", "indir": "", "demo": ""} },
+    {"id": "ghost-writer", "ad": "Ghost-Writer", "tur": "3D gizlilik", "aciklama": "Uzay istasyonuna sız, görünmeden kaç.", "kapak": "kapak/ghost.jpg",
+      "pc": {"surum": "1.1.1", "indir": "", "demo": ""},
+      "android": {"surum": "", "indir": "", "demo": ""} },
+    {"id": "pc-tamir", "ad": "PC Tamir", "tur": "Tamir oyunu", "aciklama": "Bilgisayar tamir etme oyunumuz, yakında!", "kapak": "", "yakinda": true,
+      "pc": {"surum": "", "indir": "", "demo": ""},
+      "android": {"surum": "", "indir": "", "demo": ""} }
+  ]
+}
