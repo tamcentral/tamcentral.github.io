@@ -1,0 +1,30 @@
+/* Market Kur — hava: açık, yağmurlu, karlı. Yağmurda yerler ıslanır, karda herkes sıcak çay peşindedir. */
+const HAVA = (() => {
+  let ya = 0, ka = 0, Y = null, KR = null, adam = null, sem = 0; const S = { value: 0 }, KM = { value: new THREE.Vector3() }, KT = { value: new THREE.Vector4() }, YO = { value: 0 }, KO = { value: 0 };
+  /* damlalar kameranın çevresinde döner, dükkânın çatısının altında görünmez */
+  const ORT = `uniform float t; uniform vec3 km; uniform vec4 kt; uniform float gor; attribute float uc_; attribute float hz; varying float vA;
+    vec3 yer(vec3 p, float hiz, float dus) { vec3 q; q.x = mod(p.x - km.x + 17.0, 34.0) - 17.0 + km.x; q.z = mod(p.z - km.z + 17.0, 34.0) - 17.0 + km.z; q.y = mod(p.y - t * hiz * dus, 13.0) + km.y - 4.0; return q; }
+    bool alti(vec3 q) { return q.x > -0.2 && q.x < kt.x + 0.2 && q.z > -0.2 && q.z < kt.y + 1.25 && q.y < 4.6; }`;
+  function kur_() {
+    const n = 1500, P = new Float32Array(n * 6), U_ = new Float32Array(n * 2), H = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const x = Math.random() * 34, y = Math.random() * 13, z = Math.random() * 34, h = .8 + Math.random() * .4; for (const k of [0, 1]) { P.set([x, y, z], (i * 2 + k) * 3); U_[i * 2 + k] = k; H[i * 2 + k] = h; } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('uc_', new THREE.BufferAttribute(U_, 1)); g.setAttribute('hz', new THREE.BufferAttribute(H, 1));
+    Y = new THREE.LineSegments(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: S, km: KM, kt: KT, gor: YO }, vertexShader: ORT + `void main() { vec3 q = yer(position, hz, 13.5); bool a = alti(q) || q.y < 0.0; q.y += uc_ * 0.42; q.x += uc_ * 0.045; vA = a ? 0.0 : gor * mix(0.55, 0.05, uc_); gl_Position = a ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * viewMatrix * vec4(q, 1.0); }`, fragmentShader: 'varying float vA; void main() { gl_FragColor = vec4(0.80, 0.88, 0.96, vA); }' }));
+    const m = 1300, P2 = new Float32Array(m * 3), H2 = new Float32Array(m), U2 = new Float32Array(m); for (let i = 0; i < m; i++) { P2.set([Math.random() * 34, Math.random() * 13, Math.random() * 34], i * 3); H2[i] = .7 + Math.random() * .6; U2[i] = Math.random() * 6.28; } const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.BufferAttribute(P2, 3)); g2.setAttribute('hz', new THREE.BufferAttribute(H2, 1)); g2.setAttribute('uc_', new THREE.BufferAttribute(U2, 1));
+    KR = new THREE.Points(g2, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: S, km: KM, kt: KT, gor: KO, by: { value: 1 } }, vertexShader: 'uniform float by;' + ORT + `void main() { vec3 q = yer(position, hz, 1.25); bool a = alti(q) || q.y < 0.02; q.x += sin(t * 0.8 + uc_) * 0.35; q.z += cos(t * 0.6 + uc_ * 2.0) * 0.30; vec4 v = viewMatrix * vec4(q, 1.0); vA = a ? 0.0 : gor; gl_Position = a ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * v; gl_PointSize = min(14.0, by * hz * 0.055 / max(0.4, - v.z)); }`, fragmentShader: 'varying float vA; void main() { float r = length(gl_PointCoord - 0.5); gl_FragColor = vec4(0.97, 0.98, 1.0, vA * smoothstep(0.5, 0.18, r)); }' }));
+    for (const q of [Y, KR]) { q.frustumCulled = false; q.renderOrder = 6; q.visible = false; scene.add(q); }
+  }
+  const tur = () => demo ? 'acik' : K.hv || 'acik';
+  /* yeni günün havası: üst üste iki gün aynı kötü hava olmaz */
+  function sec() { const r = Math.random(), e = K.hv || 'acik'; K.hv = K.gun < 3 ? 'acik' : e !== 'acik' && r < .75 ? 'acik' : r < .17 ? 'yagmur' : r < .30 ? 'kar' : 'acik'; if (K.hv === e && e !== 'acik') K.hv = 'acik'; }
+  function gunBasi() { const h = tur(); if (h === 'yagmur') bil('🌧️ ' + T('Yağmur yağıyor. Islak ayakla girerler, paspas hazır olsun', 'Rainy day. Wet shoes, keep the mop handy'), '#8fd0ff'); else if (h === 'kar') bil('❄️ ' + T('Kar yağdı! Herkes sıcak çay içmek istiyor', 'It snowed! Everyone wants hot tea'), '#dff1ff'); }
+  const carpan = () => tur() === 'yagmur' ? .88 : tur() === 'kar' ? .94 : 1, istek = () => tur() === 'kar' && sev() >= UR[22][6] ? 22 : null;
+  function semsiye(m, ac) { const u = m.g.userData; if (ac && !m.sm) { const p = new THREE.Group(), s = SAHNE.tek('hava', 'semsiye', { smkum: sec1(['#2f6fd8', '#d8352b', '#2f8a55', '#e0a92e', '#7a3fb4', '#2b3036']) }, false); p.add(s); s.position.y = .02; p.position.set(0, -.26, -.03); p.rotation.x = -2.36; u.P.eL.add(p); m.sm = p; poz(m, 'semsiye'); } else if (!ac && m.sm) { m.sm.parent.remove(m.sm); m.sm = null; poz(m); } }
+  function adim(dt) {
+    if (!Y) kur_(); const h = U.st === 'menu' && !K.adli ? 'acik' : tur(), a = h === 'yagmur' ? 1 : 0, b = h === 'kar' ? 1 : 0; if (ya !== a || ka !== b) { const w = dt * .8; ya += Math.sign(a - ya) * Math.min(Math.abs(a - ya), w); ka += Math.sign(b - ka) * Math.min(Math.abs(b - ka), w); ISIK.hava(ya, ka); }
+    S.value = zaman % 1000; KM.value.copy(camera.position); KT.value.set(GW, GD, 0, 0); YO.value = ya * (1 - ISIK.aks * .35); KO.value = ka * .95; KR.material.uniforms.by.value = renderer.domElement.height * .9; Y.visible = ya > .01; KR.visible = ka > .01; SES.yagmur(ya * (U.st === 'menu' ? .5 : HX.z > GD ? 1 : .34));
+    if (ka > .5 && !demo) { if (!adam) { adam = SAHNE.tek('hava', 'kardanadam', {}, true); adam.rotation.y = PI; } if (adam.parent !== scene) scene.add(adam); adam.position.set(-1.6, .02, GD + 1.5); adam.rotation.y = PI + .5; adam.visible = true; } else if (adam) adam.visible = false;
+    if ((sem -= dt) < 0) { sem = .25; const isl = ya > .5 || ka > .7; for (const m of MU) { const dis = m.z > GD + .15; if (m.sem == null) m.sem = Math.random() < (ya > .5 ? .72 : .3); semsiye(m, isl && dis && m.sem && !m.hirsiz && !(m.salla > 0)); if (ya > .5 && !m.isl && !dis && m.z < GD - 1) { m.isl = 1; if (Math.random() < .085) OLAY.dok(m.x, m.z, 2); } } }
+  }
+  const yarin = () => tur() === 'yagmur' ? '🌧️ ' + T('yağmur bekleniyor', 'rain expected') : tur() === 'kar' ? '❄️ ' + T('kar bekleniyor', 'snow expected') : '';
+  return { adim, yarin, sec, gunBasi, carpan, istek, tur, get _() { return [ya, ka]; } };
+})();

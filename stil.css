@@ -2,6 +2,7 @@
 @font-face{font-family:Lexend;src:url(font/lexend-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+2122,U+2212}
 :root{--zemin:#0b0b17;--kart:#17162b;--cizgi:#2a2947;--yazi:#f3f2ff;--soluk:#bdbadd;--mor:#7450ff;--yesil:#97f35a;color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--zemin);color:var(--yazi);font:400 17px/1.55 Lexend,"Segoe UI",sans-serif}
 h1,h2,h3,p,ol{margin:0}
@@ -45,6 +46,7 @@ nav a:hover{color:#fff;background:var(--kart)}
 .oyun .alt{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .oyun.one .alt{margin-top:0}
 .oyun .dugme{min-height:46px;padding:8px 22px;font-size:15px;background:var(--mor);border-color:var(--mor);color:#fff}
+.oyun .dugme.oyna{background:var(--yesil);border-color:var(--yesil);color:#10240a}
 .oyun .dugme.kapali{background:#262544;border-color:#262544;color:var(--soluk)}
 .kurulum{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .kurulum>div{background:var(--kart);border-radius:22px;padding:28px 30px 30px}

@@ -1,0 +1,90 @@
+html.tel, html.tel body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+html.tel input, html.tel textarea { -webkit-user-select: text; user-select: text; }
+#tel-ui, #tel-foto { position: fixed; inset: 0; z-index: 11; pointer-events: none; display: none; --c: #6ff0ff; }
+body.tel-oyun:not(.photo-mode) #tel-ui { display: block; }
+#viewport, #viewport canvas { touch-action: none; }
+.tb { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; pointer-events: auto; touch-action: none; color: #dffaff;
+  background: rgba(4,16,24,.5); border: 1.5px solid rgba(111,240,255,.5); box-shadow: inset 0 0 14px rgba(56,232,255,.12); }
+.tb svg { width: 46%; height: 46%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.tb span { font: bold 9px 'Courier New', monospace; letter-spacing: .04em; line-height: 1; margin-top: 2px; pointer-events: none; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+.tb.bas { background: rgba(56,232,255,.42); transform: scale(.94); }
+.tb.acik { background: rgba(125,255,138,.28); border-color: #7dff8a; color: #d8ffe0; }
+.tb.bekle { opacity: .42; }
+.tb.cagir { border-color: #ffd400; color: #fff3b0; box-shadow: 0 0 16px rgba(255,212,0,.65); animation: tb-n .8s ease-in-out infinite alternate; }
+@keyframes tb-n { to { box-shadow: 0 0 26px rgba(255,212,0,.95); background: rgba(255,212,0,.24); } }
+#tel-sag { position: absolute; right: 14px; bottom: 12px; width: 280px; height: 220px; zoom: var(--tz, 1); }
+#tel-sag .tb { transform-origin: center; }
+.tb-eylem { right: 14px; bottom: 12px; width: 92px; height: 92px; } .tb-eylem span { font-size: 11px; }
+.tb-egil { right: 118px; bottom: 4px; width: 66px; height: 66px; }
+.tb-kay { right: 104px; bottom: 82px; width: 64px; height: 64px; }
+.tb-etk { right: 34px; bottom: 116px; width: 62px; height: 62px; }
+.tb-yem { right: 194px; bottom: 6px; width: 56px; height: 56px; }
+.tb-emp { right: 178px; bottom: 74px; width: 56px; height: 56px; }
+.tb-siper { right: 106px; bottom: 154px; width: 56px; height: 56px; }
+#tel-ek { position: absolute; right: 200px; bottom: 156px; display: flex; flex-direction: row-reverse; gap: 8px; zoom: var(--tz, 1); }
+#tel-ek .tb { position: relative; width: 52px; height: 52px; }
+#tel-ust { position: absolute; right: 12px; top: 34px; display: flex; gap: 6px; }
+#tel-ust .tb { position: relative; width: 44px; height: 40px; border-radius: 8px; background: rgba(4,16,24,.6); border-width: 1px; }
+#tel-ust .tb svg { width: 18px; height: 18px; } #tel-ust .tb span { font-size: 7.5px; }
+#tel-cubuk { position: absolute; left: 104px; top: calc(100% - 100px); width: 0; height: 0; opacity: .5; zoom: 1; }
+#tel-cubuk.on { opacity: .95; }
+#tel-cubuk i, #tel-cubuk b { position: absolute; border-radius: 50%; }
+#tel-cubuk i { --r: calc(62px * var(--tz, 1)); left: calc(-1 * var(--r)); top: calc(-1 * var(--r)); width: calc(2 * var(--r)); height: calc(2 * var(--r)); box-sizing: border-box; border: 1.5px solid rgba(111,240,255,.55); background: radial-gradient(circle, rgba(4,16,24,.25), rgba(4,16,24,.55)); }
+#tel-cubuk b { left: -27px; top: -27px; width: 54px; height: 54px; background: rgba(111,240,255,.35); border: 1.5px solid #a9f6ff; box-sizing: border-box; }
+#tel-cubuk.kos i { border-color: #ffb347; box-shadow: 0 0 14px rgba(255,179,71,.6); } #tel-cubuk.kos b { background: rgba(255,179,71,.5); border-color: #ffd9a0; }
+/* solak */
+body.tel-sol #tel-sag { right: auto; left: 14px; transform: scaleX(-1); } body.tel-sol #tel-sag .tb > * { transform: scaleX(-1); }
+body.tel-sol #tel-cubuk { left: calc(100% - 104px); } body.tel-sol #tel-ek { right: auto; left: 200px; flex-direction: row; }
+/* keşif dronu uçarken ajan düğmeleri gizli */
+body.tel-kesif #tel-sag { display: none; }
+/* fotoğraf */
+body.photo-mode #tel-foto { display: flex; align-items: flex-end; justify-content: center; gap: 12px; padding-bottom: 22px; z-index: 60; }
+#tel-foto button { pointer-events: auto; font: bold 13px 'Courier New', monospace; letter-spacing: .12em; color: #eafcff; background: rgba(3,12,18,.78); border: 1px solid rgba(111,240,255,.6); border-radius: 6px; padding: 12px 20px; }
+html.tel #photo-help { display: none !important; }
+/* oyun arayüzünü telefona yerleştir */
+html.tel #controls, html.tel #ingame-gear-btn, html.tel #crosshair { display: none !important; }
+html.tel #slotbar .slot { pointer-events: auto; touch-action: none; }
+html.tel #agent-panel { top: 40px !important; bottom: auto !important; left: 12px !important; zoom: calc(var(--hud-z, 1) * .8); }
+html.tel #minimap-wrap { top: 106px !important; bottom: auto !important; right: 16px !important; zoom: calc(var(--hud-z, 1) * .8); }
+html.tel #minimap-wrap .mm-lbl { display: none; }
+html.tel #slotbar { bottom: 14px; } html.tel #msg { bottom: 70px; max-width: 46vw; } html.tel #ctx-hint { bottom: 112px !important; } html.tel #at-buffs { bottom: 66px; }
+html.tel #threat-gauge, html.tel #goal-toast, html.tel #fps-counter { right: 230px !important; }
+html.tel #level-intro { max-width: 62vw; top: 36%; } html.tel #level-intro .li-story { font-size: 13px; line-height: 1.35; }
+html.tel #main-menu .mm-foot-l, html.tel #main-menu .mi[data-act="full"] { display: none !important; }
+html.tel #radio-panel .rp-ch span { font-size: 13px; pointer-events: auto; touch-action: none; display: inline-block; padding: 10px 18px; margin: 4px 6px; border: 1px solid currentColor; border-radius: 6px; }
+/* menüler: parmağa uygun satırlar */
+html.tel #main-menu .mi .arw { display: inline-block; padding: 6px 14px; margin: -6px 0; font-size: 1.15em; }
+html.tel #main-menu .mi .lbl { text-shadow: 0 0 6px #000, 0 0 12px #000; } html.tel #main-menu .mi:not(.sel) { color: rgba(225,242,252,.82); }
+html.tel #v-main .mi { padding-top: 8px; padding-bottom: 8px; font-size: 16px; }
+/* kontroller ekranı */
+html.tel #v-set-ctrl .mi:not(.back), html.tel #v-set-ctrl .mm-note { display: none !important; }
+#tel-ayar { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 14px 0; }
+#tel-ayar .ta-y { max-width: 560px; text-align: center; font: 15px/1.45 'Courier New', monospace; color: #cfeefa; margin-bottom: 4px; }
+#tel-ayar button { width: 380px; display: flex; justify-content: space-between; padding: 13px 18px; font: bold 14px 'Courier New', monospace; letter-spacing: .12em; color: #dffaff; background: rgba(3,16,24,.6); border: 1px solid rgba(111,240,255,.4); border-radius: 6px; }
+#tel-ayar button b { color: #6ff0ff; }
+/* harita editörü: sol harita, sağ araçlar */
+html.tel #map-editor.on { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-auto-rows: min-content; align-content: center; justify-items: center; gap: 6px 14px; padding: 8px 14px; box-sizing: border-box; }
+html.tel #map-editor h2, html.tel #map-editor .me-help { display: none; }
+html.tel #map-editor canvas { grid-column: 1; grid-row: 1 / 9; height: min(92vh, 420px); width: auto; touch-action: none; align-self: center; }
+html.tel #map-editor > :not(canvas) { grid-column: 2; } html.tel #map-editor button { padding: 9px 9px; } html.tel #map-editor textarea { width: 100%; box-sizing: border-box; } html.tel #map-editor .me-msg { min-height: 2.4em; font-size: 11px; }
+html.tel #mm-seal .seal-hint { pointer-events: auto; animation: none !important; opacity: 1; color: #eafcff; border: 1px solid rgba(111,240,255,.6); border-radius: 6px; padding: 12px 34px; font-weight: bold; background: rgba(3,20,28,.7); }
+html.tel #mm-seal .seal-crest { width: 64px; } html.tel #mm-seal .seal-msg { margin-top: 10px; } html.tel #mm-seal .seal-err { min-height: 12px; }
+/* duraklatma: düğmeler iki sütun */
+html.tel #pause-modal > div { padding: 12px 20px !important; width: 640px !important; max-width: 640px !important; max-height: 96vh; overflow-y: auto; box-sizing: border-box; }
+html.tel #pause-modal > div > div:has(> button) { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px 12px !important; margin: 14px 0 6px !important; }
+html.tel #pause-modal button { padding: 14px 8px !important; }
+html.tel #cp-toast { right: 260px !important; }
+html.tel #radio-panel { left: 205px !important; right: auto !important; top: 78px !important; bottom: auto !important; max-width: 400px !important; }
+html.tel .hb-h span { display: none; }
+html.tel #agent-panel .ap-name { white-space: nowrap; } html.tel #agent-panel #ap-name { overflow: hidden; text-overflow: ellipsis; }
+/* bölüm sonu raporu: iki sütun */
+html.tel .cine-panel { overflow-y: auto !important; max-height: 97vh; }
+html.tel #level-summary-modal .cine-panel { width: 900px !important; max-width: 94vw !important; padding: 10px 22px !important; font-size: 12px; }
+html.tel #level-summary-modal .cine-title { margin: 6px 0 !important; padding-bottom: 6px !important; font-size: 15px; }
+html.tel #level-summary-modal .cine-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; margin: 6px 0 !important; }
+html.tel #level-summary-modal .cine-stats > * { margin: 0 !important; }
+html.tel #level-summary-modal .cine-stats > :nth-child(6) { grid-column: 2; grid-row: 1 / 5; } html.tel #level-summary-modal .cine-stats > :nth-child(7) { grid-column: 2; grid-row: 5; }
+html.tel #level-summary-modal .cine-stats > :last-child { display: none; }
+html.tel #level-summary-modal .cine-brief { margin: 6px 0 !important; padding: 6px 10px !important; } html.tel #level-summary-modal .cine-text { min-height: 34px !important; }
+html.tel #level-summary-modal .cine-actions, html.tel #capture-actions { margin-top: 6px !important; padding: 0 !important; }
+html.tel .cine-btn { padding: 12px 20px !important; }

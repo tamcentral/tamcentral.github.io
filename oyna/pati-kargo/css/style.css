@@ -1,0 +1,96 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #FFD9C4;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+#wrap {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+#game {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  touch-action: none;
+  cursor: pointer;
+}
+
+#preview-note { display: none; }
+
+/* TEL sürümü geniş ekranda (bilgisayarda) açılırsa: ortada telefon çerçevesi */
+@media (min-aspect-ratio: 3/4) {
+  body.platform-tel {
+    background: linear-gradient(160deg, #FFE3C4, #FFD0CF 50%, #E6CBF4);
+  }
+  body.platform-tel #wrap {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: calc(100vh - 40px);
+    width: calc((100vh - 40px) * 0.4615);
+    max-width: calc(100vw - 20px);
+    border-radius: 34px;
+    border: 8px solid #3B3550;
+    box-shadow: 0 20px 60px rgba(70, 30, 70, .35);
+  }
+  body.platform-tel #preview-note {
+    display: block;
+    position: fixed;
+    left: 20px;
+    bottom: 16px;
+    font-family: "Fredoka", "Segoe UI", system-ui, sans-serif;
+    color: #8A6E99;
+    font-size: 15px;
+  }
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: linear-gradient(160deg, #FFE3C4, #FFD0CF 50%, #E6CBF4);
+  font-family: "Fredoka", "Segoe UI", system-ui, sans-serif;
+  color: #6A4A7C;
+  font-size: 20px;
+  transition: opacity .35s ease;
+  z-index: 10;
+}
+#loading.hide { opacity: 0; pointer-events: none; }
+
+.spinner {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 255, 255, .7);
+  border-top-color: #9A62E0;
+  animation: spin .9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.err {
+  max-width: 520px;
+  margin: 20px;
+  padding: 18px 22px;
+  background: #fff;
+  border-radius: 16px;
+  color: #A9302A;
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: 0 8px 30px rgba(90, 40, 80, .2);
+}

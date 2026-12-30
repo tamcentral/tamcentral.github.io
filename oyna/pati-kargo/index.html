@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Pati Kargo"><link rel="apple-touch-icon" href="simge.png"><script src="../iphone.js" data-dik></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FFD9C4">
+  <title>Pati Kargo</title>
+  <link rel="stylesheet" href="font/font.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="wrap"><canvas id="game"></canvas></div>
+  <div id="preview-note">Telefon önizlemesi</div>
+  <div id="loading"><div class="spinner"></div><div class="ltxt">Pati Kargo yükleniyor...</div></div>
+
+  <!--
+    Dosyalar sırayla yüklenir (derleme aracı gerekmez, index.html'e çift tıklaman yeterli).
+    Yeni dosya eklersen buraya, kullandığı dosyalardan SONRA ekle.
+  -->
+  <script src="js/config.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/events.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/tween.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/input.js"></script>
+
+  <script src="js/logic/board.js"></script>
+  <script src="js/logic/levelGenerator.js"></script>
+  <script src="js/logic/solver.js"></script>
+  <script src="js/logic/economy.js"></script>
+
+  <script src="js/services/ads.js"></script>
+
+  <script src="js/render/stage.js"></script>
+  <script src="js/render/layout.js"></script>
+  <script src="js/render/art.js"></script>
+  <script src="js/render/particles.js"></script>
+  <script src="js/render/ui.js"></script>
+
+  <script src="js/scenes/overlays.js"></script>
+  <script src="js/scenes/gameScene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
