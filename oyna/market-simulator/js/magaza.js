@@ -6,7 +6,7 @@ const KARGO = (() => {
   const durak = () => DX + 4.1;
   function ver(u, e) { (K.sip = K.sip || []).push({ u, e }); }
   /* kapının solunda duran eşya paketleri */
-  function krCiz() { for (const m of KRM) scene.remove(m); KRM = (K.kr || []).map((k, i) => { const m = tek('kargo', 'esyakoli', {}, true); m.position.set(DX - 1.9 - (i % 3) * 1.25, 0, GD + 2.05 + Math.floor(i / 3) * .8); m.rotation.y = PI + (i % 2 ? .08 : -.05); m.userData.kr = k; scene.add(m); return m; }); }
+  function krCiz() { for (const m of KRM) scene.remove(m); KRM = (K.kr || []).map((k, i) => { const m = tek('kargo', 'esyakoli', {}, true); m.position.set(DX - 1.9 - (i % 3) * 1.25, 0, GD + 2.05 + Math.floor(i / 3) * .8); m.rotation.y = PI + (i % 2 ? .08 : -.05); m.userData.kr = k; m.visible = !(kurT && kurT.kr === k); /* eldeki eşyanın paketi yerde görünmez */ scene.add(m); return m; }); }
   function indir(q) { if (q.u != null) { K.ko.push({ u: q.u, n: KOLI }); koliCiz(); } else if (q.e === 'arb') { K.arb = 1; elde(el); bil(T('El arabası geldi, artık 3 koli birden taşırsın', 'Your hand truck is here'), '#7dff8a'); } else if (q.e === 'kam') { K.kam = 1; OLAY.sus(); bil(T('Güvenlik kameraları takıldı', 'Cameras installed'), '#7dff8a'); } else { (K.kr = K.kr || []).push({ t: q.e }); krCiz(); } SES.koliKoy(); }
   function adim(dt) {
     if (demo) return; if (!f) { if (!(K.sip || []).length) return; f = 'gel'; if (!g) { g = SAHNE.tek('kargo', 'kargo', {}, true); g.rotation.y = PI / 2; } scene.add(g); x = durak() + 58; v = YOL; }

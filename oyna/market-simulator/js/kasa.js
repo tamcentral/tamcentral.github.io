@@ -98,6 +98,10 @@ const KASA = (() => {
     const m = s.m, el = mod && mod.k === s.k; if (el) { if (!s.hata) { seri++; if (m.sab < 26 && Math.random() < .38) { const b = 1 + Math.floor(Math.random() * Math.min(5, 1 + s.top * .06)); K.para += b; if (gun0) gun0.gel += b; bil(T(`${b} ₺ bahşiş bıraktı`, `Left a ${b} ₺ tip`), '#ffe04a'); } if (seri % 5 === 0) { puan(.05); bil(T(`Üst üste ${seri} hatasız satış!`, `${seri} perfect sales in a row!`), '#7dff8a'); } } }
     /* para üstü müşterinin eline uçar */for (const p of s.ver) { const h = new THREE.Vector3(TAB[0], 1.12, TAB[2] - .42); s.ucan.push({ mesh: p, ust: s.g, t: 0, bas: p.position.clone(), kal: 1, son: () => h }); } s.ver = []; s.cekH = 0; s.asama = 'bitti'; satis(m, s.vrs ? 0 : s.top, s.g.localToWorld(new THREE.Vector3(.1, 1.5, 0)), s.hata); m.posetli = 1; temizle(s); s.poset.visible = false; s.pzam = .5;
   }
+  /* kasa taşınınca, satılınca üstündeki monitör, çekmece ve poşet de hemen onunla gider (oyun duraklamışken bile) */
+  function esle() { for (const k of [...V.keys()]) if (!K.es.includes(k)) sil(k); for (const k of K.es) if (k.t === 'kasa') { const s = al(k), [x, z] = mer(k); s.g.position.set(x, 0, z); s.g.rotation.y = k.r * Math.PI / 2; } }
+  /* taşırken elde görünen kasanın üst parçaları */
+  function ustu() { const g = new THREE.Group(), k = (ad, x, y, z) => { const m = parca(ad); m.position.set(x, y, z); g.add(m); }; k('cekmece', .71, .72, .378); k('pos', .43, .902, -.3); k('poset', ...POSET); k('monitor', 0, 0, 0); return g; }
   /* --- her karede --- */
   function adim(dt) {
     for (const k of [...V.keys()]) if (!K.es.includes(k)) sil(k);
@@ -164,5 +168,5 @@ const KASA = (() => {
   const etiketler = () => {};
   /* ekrandaki düğme: fare monitörün neresinde */
   function ekranDugme(s) { if (!s.ek.visible) return null; isin.setFromCamera(fare, camera); const h = isin.intersectObject(s.ek, false)[0]; if (!h) return null; const X = h.uv.x * EW, Y = (1 - h.uv.y) * EH; return s.dg.find(b => X > b.X && X < b.X + b.w && Y > b.Y && Y < b.Y + b.h) || { bos: 1 }; }
-  return { adim, gir, cik, tik, tus, gitti, kaydir, cek, ekran, ekranaBas, asama: () => { const s = mod && V.get(mod.k); return s && s.m ? s.asama : ''; }, kamera, etiketler, sil, acik: () => !!mod, _bas: ad => { const s = mod && V.get(mod.k); if (!s) return false; ekranCiz(s); const b = s.dg.find(q => q.ad === ad); if (b) { b.f(); domYaz(); } return !!b; }, mesgul: () => !!(mod && V.get(mod.k) && V.get(mod.k).m), kasa: () => mod && mod.k, sifir() { for (const k of [...V.keys()]) sil(k); seri = 0; }, _s: k => V.get(k), _ilerle: ilerle, _boz: boz, _koy: paraKoy, _onay: onay };
+  return { adim, esle, ustu, gir, cik, tik, tus, gitti, kaydir, cek, ekran, ekranaBas, asama: () => { const s = mod && V.get(mod.k); return s && s.m ? s.asama : ''; }, kamera, etiketler, sil, acik: () => !!mod, _bas: ad => { const s = mod && V.get(mod.k); if (!s) return false; ekranCiz(s); const b = s.dg.find(q => q.ad === ad); if (b) { b.f(); domYaz(); } return !!b; }, mesgul: () => !!(mod && V.get(mod.k) && V.get(mod.k).m), kasa: () => mod && mod.k, sifir() { for (const k of [...V.keys()]) sil(k); seri = 0; }, _s: k => V.get(k), _ilerle: ilerle, _boz: boz, _koy: paraKoy, _onay: onay };
 })();

@@ -3,8 +3,8 @@
   "oneCikan": "market-simulator",
   "oyunlar": [
     {"id": "market-simulator", "iphone": "oyna/market-simulator/", "ad": "Market Simulator", "tur": "3D işletme", "aciklama": "Dükkânını büyüt, mahallenin en büyük marketini kur!", "kapak": "kapak/market.jpg",
-      "pc": {"surum": "1.0", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/MARKET-SIMULATOR.zip", "sha256": "10e2031a6350b7e93c3e631754aa3c78814cd912ceb70bd692164b9f2526df72", "demo": ""},
-      "android": {"surum": "1.1", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/MARKET-SIMULATOR.apk", "paket": "com.marketkur.oyun", "sha256": "094bf3779e6e2a1824dde6c80d28c6a8a38ce5ddfe7a25ed2b585f1d67e3f56b", "demo": ""} },
+      "pc": {"surum": "1.2", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/MARKET-SIMULATOR-1.2.zip", "sha256": "fa7c47f9eea4739ecdc995f7c74fb79d5dbbdb3203bf274574889276d90787b1", "demo": ""},
+      "android": {"surum": "1.2", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/MARKET-SIMULATOR.apk", "paket": "com.marketkur.oyun", "sha256": "1f08af237dbb07113459e682f0b1b0ae82237baa05d815020764da0867698983", "demo": ""} },
     {"id": "pati-kargo", "iphone": "oyna/pati-kargo/", "ad": "Pati Kargo", "tur": "Bulmaca", "aciklama": "Kolileri doğru kamyona yükle.", "kapak": "kapak/pati.jpg",
       "pc": {"surum": "0.1.1", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/PATI-KARGO-0.1.1.zip", "baslat": "Pati Kargo.exe", "sha256": "5ee2d8e977a3758012dd4b22ff64389c02f3a35a31e1c511e966628edbd9dbfc", "demo": ""},
       "android": {"surum": "0.1", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/PATI-KARGO.apk", "paket": "com.tamstudiens.patikargo", "sha256": "49f1971010bdb19d46f1a4d787164ff7614f89fd83ae025db69cb112072a54b7", "demo": ""} },
