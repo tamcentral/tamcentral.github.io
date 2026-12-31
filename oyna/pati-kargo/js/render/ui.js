@@ -28,12 +28,20 @@
     ctx.restore();
   }
 
+  // PERFORMANS: bulanık gölge (shadowBlur) telefonda çok pahalı. Sadece bir kez çizilen
+  // statik katmanda gerçek gölge (realShadow), her karede çizilenlerde ucuz kaydırılmış gölge kullanılır.
   function panel(ctx, r, o = {}) {
     const rad = o.radius || Math.min(24, r.h * 0.2);
     ctx.save();
-    ctx.shadowColor = o.shadowColor || 'rgba(110,50,90,0.18)';
-    ctx.shadowBlur = o.shadowBlur === undefined ? 16 : o.shadowBlur;
-    ctx.shadowOffsetY = 5;
+    if (o.realShadow) {
+      ctx.shadowColor = o.shadowColor || 'rgba(110,50,90,0.18)';
+      ctx.shadowBlur = o.shadowBlur === undefined ? 16 : o.shadowBlur;
+      ctx.shadowOffsetY = 5;
+    } else if (o.shadowBlur !== 0) {
+      roundRectPath(ctx, r.x, r.y + 4, r.w, r.h, rad);
+      ctx.fillStyle = o.shadowColor || 'rgba(110,50,90,0.14)';
+      ctx.fill();
+    }
     roundRectPath(ctx, r.x, r.y, r.w, r.h, rad);
     ctx.fillStyle = o.fill || 'rgba(255,250,252,0.62)';
     ctx.fill();

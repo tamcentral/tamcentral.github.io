@@ -88,6 +88,9 @@
     }
   };
 
+  // Grafik kalitesi (main.js otomatik ayarlar): 2 = yüksek, 1 = orta, 0 = düşük
+  PK.Quality = { level: 2, dpr: [1, 1.5, 2] };
+
   // Seviyenin bölümü ve teması
   PK.Themes = {
     chapterOf(level) { return Math.floor((level - 1) / PK.CONFIG.CHAPTER_LEN) + 1; },

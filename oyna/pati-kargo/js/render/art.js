@@ -287,10 +287,13 @@
     return { spr, pad };
   };
 
+  // PERFORMANS: sprite her zaman TEMEL boyutta (baseW/baseH) çizilir ve önbellekte tutulur;
+  // uçarken küçülme/büyüme sadece drawImage ölçeğiyle yapılır (her karede yeni çizim yok).
   Art.drawBox = function (ctx, colorIndex, type, cx, cy, w, h, opts = {}) {
-    const { spr, pad } = this.boxSprite(colorIndex, type, Math.round(w), Math.round(h), opts.flags || '');
-    const sx = opts.sx || 1, sy = opts.sy || 1;
-    const tw = (w + pad * 2) * sx, th = (h + pad * 2) * sy;
+    const bw = Math.round(opts.baseW || w), bh = Math.round(opts.baseH || h);
+    const { spr, pad } = this.boxSprite(colorIndex, type, bw, bh, opts.flags || '');
+    const sx = (opts.sx || 1) * (w / bw), sy = (opts.sy || 1) * (h / bh);
+    const tw = (bw + pad * 2) * sx, th = (bh + pad * 2) * sy;
     if (opts.rot || opts.alpha !== undefined) {
       ctx.save();
       ctx.translate(cx, cy);
@@ -404,25 +407,28 @@
   Art.drawTruck = function (ctx, colorIndex, cx, cy, W, H, cargo, opts = {}) {
     // colorIndex = -1: gizli kamyon (gri, üstünde soru işareti)
     const col = colorIndex < 0 ? GRAY : PK.CONFIG.COLORS[colorIndex];
-    const w = Math.round(W), h = Math.round(H);
+    // Sprite temel boyutta (sıradaki küçük kamyonlar da aynı sprite'ı ölçekleyerek kullanır)
+    const w = Math.round(opts.baseW || W), h = Math.round(opts.baseH || H);
     const body = this.sprite(`truck:${colorIndex}`, w, h, (g) => drawTruckBody(g, w, h, col));
     const lip = this.sprite(`truckLip:${colorIndex}`, w, h, (g) => drawTruckLip(g, w, h, col));
+    const s = W / w;
     ctx.save();
     if (opts.alpha !== undefined) ctx.globalAlpha *= opts.alpha;
-    const bounce = opts.bounce || 0;
+    const bounce = (opts.bounce || 0) / s;
     ctx.translate(cx, cy);
-    ctx.drawImage(body, -W / 2, -H / 2 - bounce, W, H);
+    ctx.scale(s, s);
+    ctx.drawImage(body, -w / 2, -h / 2 - bounce, w, h);
     // Kasadaki koliler
     if (cargo && cargo.length) {
-      const bedX0 = -W / 2 + W * 0.35, bedW = W * 0.62;
-      const bw = (bedW / 3) * 0.86, bh = bw * 0.86;
+      const bedX0 = -w / 2 + w * 0.35, bedW = w * 0.62;
+      const bw = Math.round((bedW / 3) * 0.86), bh = Math.round(bw * 0.86);
       cargo.forEach((c, k) => {
         const bx = bedX0 + bedW * (k + 0.5) / 3;
-        const by = -H / 2 + H * 0.5 - bounce - (c.drop || 0);
+        const by = -h / 2 + h * 0.5 - bounce - (c.drop || 0);
         Art.drawBox(ctx, c.color, 'normal', bx, by, bw, bh);
       });
     }
-    ctx.drawImage(lip, -W / 2, -H / 2 - bounce, W, H);
+    ctx.drawImage(lip, -w / 2, -h / 2 - bounce, w, h);
     ctx.restore();
   };
 
@@ -448,10 +454,11 @@
   // ============================================================
   //  ARKA PLAN (oyun alanı dekorlarıyla birlikte, ekran boyutu değişince yeniden çizilir)
   // ============================================================
-  Art.background = function (L, theme) {
+  // Arka planı doğrudan verilen tuvale çizer (statik katman bunu ekran boyutu/tema değişince bir kez çağırır)
+  Art.paintBackground = function (g, L, theme) {
     const T = theme || PK.CONFIG.THEMES[0];
-    const key = `bg:${T.name}:${L.w}x${L.h}:${L.landscape}:${Math.round(L.table.y)}:${Math.round(L.table.h)}:${Math.round(L.boxW)}`;
-    return this.sprite(key, L.w, L.h, (g, w, h) => {
+    const w = L.w, h = L.h;
+    {
       const bg = g.createLinearGradient(0, 0, w * 0.3, h);
       bg.addColorStop(0, T.bg[0]); bg.addColorStop(0.45, T.bg[1]); bg.addColorStop(1, T.bg[2]);
       g.fillStyle = bg; g.fillRect(0, 0, w, h);
@@ -538,6 +545,15 @@
       roundRectPath(g, t.x + 1.5, t.y + 1.5, t.w - 3, t.h - 3, rad); g.stroke();
       g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 2;
       g.beginPath(); g.moveTo(t.x + 20, t.y + 5); g.lineTo(t.x + t.w - 20, t.y + 5); g.stroke();
+    }
+  };
+
+  // Hafif parıltı sprite'ı (ateş böceği vb. için her karede gradyan oluşturmamak adına)
+  Art.glow = function (r, color) {
+    return this.sprite(`glow:${r}:${color}`, r * 2, r * 2, g => {
+      const gr = g.createRadialGradient(r, r, 0, r, r, r);
+      gr.addColorStop(0, color); gr.addColorStop(1, 'rgba(255,220,90,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, r * 2, r * 2);
     });
   };
 

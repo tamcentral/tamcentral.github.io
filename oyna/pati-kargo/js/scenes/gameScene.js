@@ -46,7 +46,8 @@
       inp.on('up', p => this.onUp(p));
       inp.on('move', p => this.onMove(p));
       inp.on('key', k => this.onKey(k));
-      app.stage.on('resize', () => this.relayout(true));
+      // Tuval yeniden boyutlanınca statik katman silinir: yeniden çizilmesi için anahtarı sıfırla
+      app.stage.on('resize', () => { this.staticKey = null; this.relayout(true); });
     }
 
     // =========================================================
@@ -605,10 +606,36 @@
     // =========================================================
     //  ÇİZİM
     // =========================================================
+    // Sakin an: animasyon, parçacık, pencere yok. Bu sırada döngü 30 FPS çizer (pil ve ısınma için).
+    isCalm() {
+      return PK.Tweens.list.length === 0 && this.particles.list.length === 0 && this.pending === 0 &&
+        !this.overlay && !this.banner && !this.adShowing && !this.pressedBtn && this.toasts.list.length === 0 && this.shake === 0;
+    }
+
+    // Statik katman: arka plan + paneller. Sadece ekran boyutu, kalite veya tema değişince yeniden çizilir.
+    ensureStatic() {
+      const L = this.L, st = this.app.stage;
+      const key = `${L.w}x${L.h}@${st.dpr}:${this.theme.name}:${Math.round(L.table.y)}:${Math.round(L.table.h)}:${L.landscape}`;
+      if (key === this.staticKey) return;
+      const g = st.beginStatic();
+      if (!g) return;
+      this.staticKey = key;
+      PK.Art.paintBackground(g, L, this.theme);
+      if (L.landscape) {
+        UI.panel(g, L.leftPanel, { realShadow: true });
+        UI.panel(g, L.rightPanel, { realShadow: true });
+      } else {
+        UI.panel(g, L.topBar, { radius: L.topBar.h / 2, realShadow: true });
+        UI.panel(g, L.bottomBar, { radius: Math.min(28, L.bottomBar.h * 0.3), realShadow: true });
+      }
+    }
+
     draw(ctx) {
       const L = this.L;
-      ctx.drawImage(PK.Art.background(L, this.theme), 0, 0, L.w, L.h);
-      this.drawAmbient(ctx);
+      const hasStatic = !!this.app.stage.bgCtx;
+      if (hasStatic) this.ensureStatic();
+      else PK.Art.paintBackground(ctx, L, this.theme);   // yedek: tek tuval
+      if (PK.Quality.level > 0) this.drawAmbient(ctx);
 
       ctx.save();
       if (this.shake > 0) { const s = this.shake * 8; ctx.translate((Math.random() - 0.5) * s, (Math.random() - 0.5) * s); }
@@ -630,7 +657,8 @@
     // Temaya göre havada süzülen efektler: toz, kabarcık, kar, ateş böceği, yaprak, kum
     drawAmbient(ctx) {
       const t = this.time * 0.001, L = this.L, kind = this.theme ? this.theme.ambient : 'dust';
-      const N = kind === 'snow' ? 40 : kind === 'firefly' ? 26 : 20;
+      const N = Math.round((kind === 'snow' ? 40 : kind === 'firefly' ? 26 : 20) * (PK.Quality.level >= 2 ? 1 : 0.5));
+      const glow = kind === 'firefly' ? PK.Art.glow(9, 'rgba(255,240,150,1)') : null;
       ctx.save();
       for (let i = 0; i < N; i++) {
         const sx = (i * 197.3) % L.w, sy = (i * 131.7) % L.h, sp = (i % 4) + 1;
@@ -652,9 +680,7 @@
             break;
           case 'firefly': {
             ctx.globalAlpha = 0.25 + 0.75 * tw;
-            const g = ctx.createRadialGradient(x, y, 0, x, y, 9);
-            g.addColorStop(0, 'rgba(255,240,150,1)'); g.addColorStop(1, 'rgba(255,220,90,0)');
-            ctx.fillStyle = g; ctx.fillRect(x - 9, y - 9, 18, 18);
+            ctx.drawImage(glow, x - 9, y - 9, 18, 18);
             break;
           }
           case 'petal':
@@ -699,7 +725,7 @@
       const order = this.vTrucks.filter(t => t.state !== 'gone' && t.alpha > 0.01).sort((a, b) => b.index - a.index);
       for (const tr of order) {
         const hideColor = this.level.mystery && tr.index > this.vActive;
-        PK.Art.drawTruck(ctx, hideColor ? -1 : tr.color, tr.x, tr.y, L.truckW * tr.scale, L.truckH * tr.scale, tr.cargo, { bounce: tr.bounce, alpha: tr.alpha });
+        PK.Art.drawTruck(ctx, hideColor ? -1 : tr.color, tr.x, tr.y, L.truckW * tr.scale, L.truckH * tr.scale, tr.cargo, { bounce: tr.bounce, alpha: tr.alpha, baseW: L.truckW, baseH: L.truckH });
       }
       // Aktif kamyonun doluluk göstergesi
       const act = this.vTrucks[this.vActive];
@@ -790,7 +816,7 @@
       // Ezilme efekti (sy) altı sabit kalsın diye y'yi kaydır
       const yOff = h * (1 - e.sy) * 0.5;
       const flags = e.lock ? 'L' + e.lock : e.key ? 'K' + e.key : '';
-      PK.Art.drawBox(ctx, e.color, type, e.x + e.shakeX, e.y - lift + yOff, w, h, { sx: e.sx, sy: e.sy, rot: e.rot, alpha: e.alpha < 1 ? e.alpha : undefined, flags });
+      PK.Art.drawBox(ctx, e.color, type, e.x + e.shakeX, e.y - lift + yOff, w, h, { sx: e.sx, sy: e.sy, rot: e.rot, alpha: e.alpha < 1 ? e.alpha : undefined, flags, baseW: L.boxW, baseH: L.boxH });
     }
 
     drawHint(ctx) {
@@ -825,8 +851,7 @@
 
       if (L.landscape) {
         const lp = L.leftPanel, rp = L.rightPanel;
-        UI.panel(ctx, lp);
-        UI.panel(ctx, rp);
+        if (!this.app.stage.bgCtx) { UI.panel(ctx, lp); UI.panel(ctx, rp); }
 
         // Sol panel: logo, Pamuk, dükkân ilerlemesi
         const ts = Math.min(lp.w * 0.17, 40);
@@ -861,8 +886,10 @@
         UI.text(ctx, `Bölüm ${this.chapter} · ${this.theme.name}`, rp.x + rp.w / 2, ty + 26, { size: Math.min(14, rp.w * 0.075), color: '#8A6E99', weight: 500, maxWidth: rp.w * 0.9 });
       } else {
         const tb = L.topBar, bb = L.bottomBar;
-        UI.panel(ctx, tb, { radius: tb.h / 2 });
-        UI.panel(ctx, bb, { radius: Math.min(28, bb.h * 0.3) });
+        if (!this.app.stage.bgCtx) {
+          UI.panel(ctx, tb, { radius: tb.h / 2 });
+          UI.panel(ctx, bb, { radius: Math.min(28, bb.h * 0.3) });
+        }
         const ls = Math.min(26, tb.h * 0.42);
         UI.text(ctx, `Seviye ${this.levelNum}`, tb.x + tb.w * 0.47, tb.y + tb.h * (tierLabel ? 0.38 : 0.52), { size: ls, color: '#FFFFFF', stroke: '#8E4E9E', strokeWidth: ls * 0.2, weight: 700 });
         if (tierLabel) this.drawTag(ctx, tierLabel, tb.x + tb.w * 0.47, tb.y + tb.h * 0.76, tierColor, ls * 0.48);
@@ -894,10 +921,10 @@
 
     drawBubble(ctx, msg, x, y, w, h, tailUp) {
       ctx.save();
-      ctx.shadowColor = 'rgba(110,50,90,0.15)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+      PK.Utils.roundRectPath(ctx, x, y + 3, w, h, Math.min(18, h * 0.4));
+      ctx.fillStyle = 'rgba(110,50,90,0.12)'; ctx.fill();
       PK.Utils.roundRectPath(ctx, x, y, w, h, Math.min(18, h * 0.4));
       ctx.fillStyle = '#FFFFFF'; ctx.fill();
-      ctx.shadowColor = 'transparent';
       ctx.beginPath();
       if (tailUp) { ctx.moveTo(x + w * 0.42, y + 1); ctx.lineTo(x + w * 0.5, y - 10); ctx.lineTo(x + w * 0.58, y + 1); }
       else { ctx.moveTo(x + 1, y + h * 0.35); ctx.lineTo(x - 12, y + h * 0.55); ctx.lineTo(x + 1, y + h * 0.65); }

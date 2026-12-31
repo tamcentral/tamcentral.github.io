@@ -24,8 +24,8 @@
     { id: 'yer', b: 100, a: ['YER', 'GROUND'], n: ['Tünellere giren küçük keşif dronunu gönderir.', 'Sends the small scout that fits into tunnels.'] },
     { id: 'birak', b: 61, a: ['BIRAK', 'DROP'], n: ['Çok yük taşıyıp ağırlaşınca çıkar, fazla parçayı yere bırakır.', 'Appears when you carry too much; drops spare parts.'] },
     { id: 'radar', b: 1, a: ['RADAR', 'RADAR'], n: ['Sağ üstteki haritayı açar kapatır. Sarı kare: jeneratör. Yeşil kare: çıkış. Kırmızı: robot.', 'Shows or hides the map. Yellow square: generator. Green: exit. Red: robot.'] },
-    { id: 'kam', b: 1, a: ['KAMERA', 'CAMERA'], n: ['Kamerayı değiştirir: omuz üstü, arkadan, kuş bakışı.', 'Changes the camera: over the shoulder, behind, top view.'] },
-    { id: 'foto', b: 1, a: ['FOTO', 'PHOTO'], n: ['Oyunu durdurup ekran resmi çekmeni sağlar.', 'Freezes the game so you can take a picture.'] }
+    { id: 'kam', b: 1, a: ['KAMERA', 'CAMERA'], n: ['DUR menüsünde. Kamerayı değiştirir: omuz üstü, arkadan, kuş bakışı.', 'In the PAUSE menu. Changes the camera: over the shoulder, behind, top view.'] },
+    { id: 'foto', b: 1, a: ['FOTO', 'PHOTO'], n: ['DUR menüsünde. Oyunu durdurup ekran resmi çekmeni sağlar.', 'In the PAUSE menu. Freezes the game so you can take a picture.'] }
   ];
   var ACILAN = {}; TUS.forEach(function (t) { ACILAN[t.id] = t; });
   var egitim = null;   // Uyanış oynanıyorsa durum nesnesi

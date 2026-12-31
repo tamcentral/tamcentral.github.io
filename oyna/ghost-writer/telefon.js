@@ -36,7 +36,7 @@
     [/Farenin\s*$/g, 'Ekranın ', ''], [/^sağ tuşunu$/g, 'sağ tarafını', ''], [/basılı tutup fareyi oynat: ajan yönünü değiştirmeden kamerayı çevirirsin\. Bırakınca kamera o açıda kalır\./g, 'parmağınla kaydır: kamera döner.', ''],
     [/^right mouse button$/g, '', 'right side of the screen'], [/and move the mouse: the camera turns without changing the agent's direction\. Release and the camera stays at that angle\./g, '', 'and swipe: the camera turns.'],
     [/İPUCU: F tuşu ile terminalleri hackleyebilir, Space ile/g, 'İPUCU: EYLEM ile terminalleri hackleyebilir, KAY ile', ''],
-    [/İPUCU: F5 tuşuna basarak/g, 'İPUCU: Üstteki KAMERA düğmesiyle', ''], [/İPUCU: X tuşu ile EMP/g, 'İPUCU: EMP düğmesiyle EMP', ''],
+    [/İPUCU: F5 tuşuna basarak/g, 'İPUCU: DUR menüsündeki KAMERA AÇISI ile', ''], [/İPUCU: X tuşu ile EMP/g, 'İPUCU: EMP düğmesiyle EMP', ''],
     [/BİLGİSAYARIMI TEST ET/g, 'TELEFONUMU TEST ET', ''], [/TEST MY COMPUTER/g, '', 'TEST MY PHONE'],
     [/Bilgisayarına/g, 'Telefonuna', ''], [/senin bilgisayarında/g, 'senin telefonunda', ''], [/Başka bilgisayarda/g, 'Başka telefonda', ''], [/bilgisayarın/g, 'telefonun', ''],
     [/your computer/g, '', 'your phone'], [/another computer/g, '', 'another phone'],
@@ -137,7 +137,7 @@
     return !!level && engineReady && !isPaused && !cinematicOpen && !window.__bench && !document.getElementById('main-menu') && !document.getElementById('loading-screen-overlay') && !(typeof trailer !== 'undefined' && trailer.on);
   }
   function kosAyar(v) { kosu = v; keys['shift'] = v; if (v) player.crouchToggle = false; var k = dugmeler.filter(function (d) { return d.id === 'kos'; })[0]; if (k) k.el.classList.toggle('acik', v); if (cubuk) cubuk.classList.toggle('kos', v); }
-  var R = 80;
+  var R = 64;
   function joyOynat(x, y) {
     var dx = x - joyM[0], dy = y - joyM[1], m = Math.hypot(dx, dy), r = R * AY.boy / 100;
     var kes = Math.min(1, m / r); jx = m ? dx / m * kes : 0; jy = m ? dy / m * kes : 0; if (kes < 0.2) jx = jy = 0;
@@ -206,7 +206,7 @@
     if (o !== aktif) { aktif = o; if (!o) birak(); document.body.classList.toggle('tel-oyun', o); if (o) adlar(); }
     if (!aktif || ++say % 10) return;
     document.body.classList.toggle('tel-kesif', !!scout);
-    dugmeler.forEach(function (d) { var g = (!d.s || !!d.s()) && (!window.__egt || __egt.acik(d.id) || d.id === 'dur'); if (g !== d.g) { d.g = g; d.el.style.display = g ? '' : 'none'; } });
+    dugmeler.forEach(function (d) { var g = d.id !== 'foto' && d.id !== 'kam' && (!d.s || !!d.s()) && (!window.__egt || __egt.acik(d.id) || d.id === 'dur'); if (g !== d.g) { d.g = g; d.el.style.display = g ? '' : 'none'; } });
     var ip = (document.getElementById('ctx-hint') || {}).textContent || '', cx = document.getElementById('ctx-hint'), gorunur = cx && cx.classList.contains('on');
     var dil = en() ? 'en' : 'tr';
     dugmeler.forEach(function (d) { d.el.classList.toggle('cagir', hedef === d.id || !!(gorunur && ip.indexOf('[' + d[dil] + ']') >= 0)); });
@@ -255,12 +255,20 @@
     k.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; e.stopPropagation(); var i = b.dataset.i;
       if (i === 'reh') { __egt.rehber(false); return; }
-      if (i === 'boy') { var o = [80, 90, 100, 110, 120]; AY.boy = o[(o.indexOf(AY.boy) + 1) % o.length]; ls('tel_boy', String(AY.boy)); }
+      if (i === 'boy') { var o = [70, 85, 100, 115, 130]; AY.boy = o[(o.indexOf(AY.boy) + 1) % o.length]; ls('tel_boy', String(AY.boy)); }
       if (i === 'sol') { AY.sol = !AY.sol; ls('tel_sol', AY.sol ? '1' : '0'); }
       if (i === 'tit') { AY.tit = !AY.tit; ls('tel_tit', AY.tit ? '1' : '0'); titre(30); }
       ayarla(); ciz();
     });
     ciz(); new MutationObserver(ciz).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
+  function duraklatEk() {
+    var hb = document.getElementById('pause-hb-btn'), ana = document.getElementById('pause-menu-btn'); if (!hb || !ana) return;
+    [['kam', 'KAMERA AÇISI', 'CAMERA ANGLE'], ['foto', 'FOTOĞRAF ÇEK', 'TAKE A PHOTO']].forEach(function (q) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'settings-btn'; b.id = 'pause-' + q[0] + '-btn'; b.setAttribute('data-noi18n', ''); b.textContent = en() ? q[2] : q[1]; hb.parentNode.insertBefore(b, ana);
+      b.addEventListener('click', function (e) { e.stopPropagation(); setPaused(false); setTimeout(function () { UST.filter(function (u) { return u.id === q[0]; })[0].f(); }, 80); });
+    });
   }
 
   // ---- GRAFİK ekranı: üstte dört büyük hazır ayar ----
@@ -281,7 +289,7 @@
   }
 
   window.addEventListener('load', function () {
-    kur(); ayarEkrani(); grafikEkrani();
+    kur(); ayarEkrani(); grafikEkrani(); duraklatEk();
     var sh = document.querySelector('#mm-seal .seal-hint');   // takma ad ekranı: ENTER yerine düğme
     if (sh) { sh.textContent = en() ? 'CONTINUE' : 'DEVAM'; sh.addEventListener('click', function (e) { e.stopPropagation(); if (document.activeElement) document.activeElement.blur(); window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true, cancelable: true })); }); }
     padText = telText;                                    // mesaj ve ipuçları

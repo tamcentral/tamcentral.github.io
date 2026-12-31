@@ -17,14 +17,15 @@ html, body {
   overflow: hidden;
 }
 
-#game {
+#bg, #game {
   display: block;
   position: absolute;
   left: 0;
   top: 0;
   touch-action: none;
-  cursor: pointer;
 }
+#game { cursor: pointer; }
+#bg { pointer-events: none; }
 
 #preview-note { display: none; }
 

@@ -10,7 +10,12 @@
   class Particles {
     constructor() { this.list = []; }
 
-    _add(p) { if (this.list.length >= MAX) this.list.shift(); this.list.push(p); }
+    _add(p) {
+      // Düşük kalitede parçacıkların yarısı atlanır
+      if (PK.Quality && PK.Quality.level === 0 && Math.random() < 0.5) return;
+      if (this.list.length >= MAX) this.list.shift();
+      this.list.push(p);
+    }
 
     confetti(x, y, count = 26, colors) {
       const pal = colors || PK.CONFIG.COLORS.map(c => c.base);

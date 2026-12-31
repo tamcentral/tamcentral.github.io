@@ -120,3 +120,32 @@ body.tel-kaydir.tel-oyun #tel-ui::after { content: '‹‹   ☟   ››'; posi
 .gr-d { text-align: center; font-size: 15px; color: #8fd8e6; opacity: 0; } #tel-giris.hazir .gr-d { opacity: 1; animation: grd 1s ease-in-out infinite alternate; } @keyframes grd { to { opacity: .4; } }
 .gr-atla { position: absolute; right: 18px; top: 16px; z-index: 2; min-height: 48px; padding: 0 20px; font: bold 16px system-ui, Roboto, sans-serif; color: #dff4fb; background: rgba(4,20,30,.7); border: 1px solid rgba(180,230,245,.4); border-radius: 9px; } .gr-n { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 8px; }
 html.tel #pause-modal #pause-menu-btn { grid-column: 1 / -1; } html.tel #pause-modal button { font-size: 15px !important; }
+/* ==== 1.2: küçük ve saydam oyun tuşları, oyun görünsün ==== */
+#tel-sag { width: 280px; height: 200px; right: 8px; bottom: 6px; }
+.tb-eylem { right: 6px; bottom: 6px; width: 88px; height: 88px; }
+.tb-egil { right: 102px; bottom: 4px; width: 64px; height: 64px; }
+.tb-kos { right: 172px; bottom: 4px; width: 60px; height: 60px; }
+.tb-kay { right: 92px; bottom: 74px; width: 60px; height: 60px; }
+.tb-etk { right: 8px; bottom: 100px; width: 62px; height: 62px; }
+.tb-yem { right: 158px; bottom: 70px; width: 56px; height: 56px; }
+.tb-siper { right: 78px; bottom: 140px; width: 56px; height: 56px; }
+.tb-emp { right: 140px; bottom: 132px; width: 56px; height: 56px; }
+.tb-nefes { right: 220px; bottom: 68px; width: 54px; height: 54px; }
+#tel-sag .tb, #tel-ek .tb { background: rgba(4,16,24,.2); border: 1.2px solid rgba(150,240,255,.38); box-shadow: none; }
+#tel-sag .tb::before, #tel-ek .tb::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+#tel-sag .tb svg { width: 36%; height: 36%; opacity: .85; } #tel-sag .tb span { font-size: 11px; } #tel-sag .tb-egil span { font-size: 12px; } #tel-sag .tb-eylem span { font-size: 13.5px; } #tel-sag .tb-etk span { font-size: 10px; letter-spacing: 0; }
+#tel-sag .tb.bas, #tel-ek .tb.bas { background: rgba(56,232,255,.38); } #tel-sag .tb.acik, #tel-ek .tb.acik { background: rgba(125,255,138,.22); border-color: #7dff8a; } #tel-sag .tb.cagir, #tel-sag .tb.yeni, #tel-ek .tb.cagir { border-color: #ffd400; }
+#tel-ek { right: 146px; top: 86px; } #tel-ek .tb { width: 54px; height: 54px; } #tel-ek .tb span { font-size: 10.5px; }
+body.tel-sol #tel-ek { right: 146px; }
+#tel-ust { top: 32px; right: 10px; } #tel-ust .tb { width: 52px; height: 40px; background: rgba(4,16,24,.4); } #tel-ust .tb svg { width: 17px; height: 17px; } #tel-ust .tb span { font-size: 9px; }
+/* çubuk: dokunana kadar silik */
+#tel-cubuk { left: 92px; top: calc(100% - 86px); opacity: .28; } #tel-cubuk.on { opacity: .6; } body.tel-sol #tel-cubuk { left: calc(100% - 92px); }
+#tel-cubuk i { --r: calc(64px * var(--tz, 1)); background: rgba(4,16,24,.18); } #tel-cubuk b { left: -25px; top: -25px; width: 50px; height: 50px; }
+/* bilgi kutuları */
+html.tel #agent-panel { zoom: calc(var(--hud-z, 1) * .8); top: 40px !important; opacity: .82; } html.tel #minimap-wrap { zoom: calc(var(--hud-z, 1) * .7); top: 114px !important; opacity: .85; }
+html.tel #radio-panel { left: 205px !important; top: 40px !important; max-width: 340px !important; opacity: .92; } html.tel #radio-panel .rp-tx { font-size: 13.5px; }
+html.tel #msg { font-size: 12.5px; max-width: 300px; bottom: 66px; } html.tel #ctx-hint { font-size: 12.5px; bottom: 104px !important; } html.tel #slotbar { zoom: .82; }
+#tel-ogret { width: 440px; top: 34px; padding: 6px 12px 8px; background: rgba(2,14,22,.76); } #tel-ogret p { font-size: 15px; line-height: 1.3; margin-top: 4px; } .og-u button { padding: 5px 9px; font-size: 11px; }
+html.tel #cp-toast, html.tel #threat-gauge, html.tel #goal-toast, html.tel #fps-counter { right: 136px !important; }
+html.tel #radio-panel { left: 226px !important; }
+html.tel #pause-modal button { padding: 10px 8px !important; } html.tel #pause-modal > div { padding: 8px 20px !important; } html.tel #pause-modal > div > div:has(> button) { gap: 7px 12px !important; margin: 8px 0 2px !important; } html.tel #pause-modal > div > :first-child { margin: 0 0 6px !important; padding-bottom: 6px !important; } html.tel #pause-goals { margin: 4px 0 !important; padding: 5px 10px !important; }

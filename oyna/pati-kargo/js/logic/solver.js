@@ -41,7 +41,11 @@
   }
 
   // İpucu: çözüme götüren ilk hamle (bulunamazsa aktif renge uyan bir sütun)
-  function hint(board, maxNodes = 20000) {
+  function hint(board, maxNodes = 2500) {
+    // Hızlı yol: aktif kamyona uyan (kilitsiz) bir koli varsa onu göster; arama yapmaya gerek yok
+    const a0 = board.activeColor;
+    const quick = board.columns.findIndex(c => c.length && c[c.length - 1].color === a0 && !c[c.length - 1].lockGroup);
+    if (quick >= 0) return quick;
     const r = solve(board, maxNodes);
     if (r.solvable && r.path && r.path.length) return r.path[0];
     const a = board.activeColor;

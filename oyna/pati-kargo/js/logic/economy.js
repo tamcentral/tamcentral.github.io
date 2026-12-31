@@ -16,7 +16,8 @@
       sound: true,
       shop: { room: 0, item: 0, cats: 1 },
       stats: { played: 0, wins: 0, fails: 0 },
-      ads: { lastInterstitialAt: 0, levelsSinceAd: 0 }
+      ads: { lastInterstitialAt: 0, levelsSinceAd: 0 },
+      quality: 2      // otomatik kalite: 2 yüksek, 1 orta, 0 düşük (cihaz yavaşsa kendiliğinden düşer)
     };
   }
 
