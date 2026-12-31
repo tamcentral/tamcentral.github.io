@@ -1,10 +1,10 @@
 {
-  "uygulama": { "surum": "1.0.5", "androidSurum": "1.0.6", "androidSha256": "30600544ce24ab8516fb4d4fd7e868aa1af41b97bc274b7a1ef4cbf043162a99", "pc": "indir/TAM-Central.exe", "android": "indir/TAM-Central.apk" },
+  "uygulama": { "surum": "1.0.5", "androidSurum": "1.0.7", "androidSha256": "831381227ac2ded9bbac72f7d5dbbbd2801c2faff0ba18616e3e374bb0d24f26", "pc": "indir/TAM-Central.exe", "android": "indir/TAM-Central.apk" },
   "oneCikan": "market-simulator",
   "oyunlar": [
     {"id": "market-simulator", "iphone": "oyna/market-simulator/", "ad": "Market Simulator", "tur": "3D işletme", "aciklama": "Dükkânını büyüt, mahallenin en büyük marketini kur!", "kapak": "kapak/market.jpg",
-      "pc": {"surum": "1.2", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/MARKET-SIMULATOR-1.2.zip", "sha256": "fa7c47f9eea4739ecdc995f7c74fb79d5dbbdb3203bf274574889276d90787b1", "demo": ""},
-      "android": {"surum": "1.2", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/MARKET-SIMULATOR.apk", "paket": "com.marketkur.oyun", "icinde": {"kok": "assets/oyun", "yon": "yatay", "kopru": "Tel", "centik": true}, "sha256": "1f08af237dbb07113459e682f0b1b0ae82237baa05d815020764da0867698983", "demo": ""} },
+      "pc": {"surum": "1.3", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/MARKET-SIMULATOR-1.3.zip", "sha256": "7f96353a6d21c7d98da7ab5cde95169ab2f98727da389aa2a3b4ae8317e7b7ab", "demo": ""},
+      "android": {"surum": "1.3", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/MARKET-SIMULATOR.apk", "paket": "com.marketkur.oyun", "icinde": {"kok": "assets/oyun", "yon": "yatay", "kopru": "Tel", "centik": true}, "sha256": "a8cfdbebcfc5624a98d2a4edfc7dce26a8510115073949fc91df189c524c5757", "demo": ""} },
     {"id": "pati-kargo", "iphone": "oyna/pati-kargo/", "ad": "Pati Kargo", "tur": "Bulmaca", "aciklama": "Kolileri doğru kamyona yükle.", "kapak": "kapak/pati.jpg",
       "pc": {"surum": "0.2", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/PATI-KARGO-0.2.zip", "baslat": "Pati Kargo.exe", "sha256": "03d97175dd2129872090ea46f07f47a1fc71ef013ceba038038ebd1cbb842fa6", "demo": ""},
       "android": {"surum": "0.2", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/PATI-KARGO.apk", "paket": "com.tamstudiens.patikargo", "icinde": {"kok": "assets", "yon": "dik"}, "sha256": "6239ba409abccb48cf98a0fd206fbd4d200e5afc178cbc0d6f4707546acf7d05", "demo": ""} },
@@ -16,7 +16,7 @@
       "android": {"surum": "0.8", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/HUZUR-APARTMANI.apk", "paket": "com.huzur.apartmani", "icinde": {"kok": "assets", "yon": "yatay", "kopru": "Telefon"}, "sha256": "2c51d2ebccbc187cef8380b09fb7c26e32a4c7b4eef1680427fce2a4e84ab206", "demo": ""} },
     {"id": "ghost-writer", "iphone": "oyna/ghost-writer/", "ad": "Ghost-Writer", "tur": "3D gizlilik", "aciklama": "Uzay istasyonuna sız, görünmeden kaç.", "kapak": "kapak/ghost.jpg",
       "pc": {"surum": "1.1.1", "indir": "https://github.com/tamcentral/tamcentral.github.io/releases/download/oyunlar/GHOST-WRITER.zip", "sha256": "86bd7077cd11c4da7052e42db0baa6661355f62b1060c8bee77ff174e8013294", "demo": ""},
-      "android": {"surum": "1.2.0", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/GHOST-WRITER.apk", "paket": "com.tamstudiens.ghostwriter", "icinde": {"kok": "assets/www", "yon": "yatay", "kopru": "NurTel"}, "sha256": "27d07eecb89567b15c0623ed3c4cec87e97a741f7afc17162de9df97fd30779d", "demo": ""} },
+      "android": {"surum": "1.2.1", "indir": "https://github.com/tamcentral/tamcentral.github.io/raw/main/indir/GHOST-WRITER.apk", "paket": "com.tamstudiens.ghostwriter", "icinde": {"kok": "assets/www", "yon": "yatay", "kopru": "NurTel"}, "sha256": "7db95bfe551561b37d3af8fc033cc019a5a482a0b61e719e1b7b18f07dec16d7", "demo": ""} },
     {"id": "pc-tamir", "ad": "PC Tamir", "tur": "Tamir oyunu", "aciklama": "Bilgisayar tamir etme oyunumuz, yakında!", "kapak": "", "yakinda": true,
       "pc": {"surum": "", "indir": "", "demo": ""},
       "android": {"surum": "", "indir": "", "demo": ""} }
