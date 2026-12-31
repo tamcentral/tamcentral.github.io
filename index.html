@@ -17,14 +17,28 @@
 </head>
 <body>
 <a class="atla" href="#indir">İndirmeye geç</a>
-<header class="ust kap">
-  <a class="marka" href="./"><img src="simge.svg" alt="" width="36" height="36">TAM Central</a>
-  <nav aria-label="Menü"><a href="#oyunlar">Oyunlar</a><a href="#kurulum">Kurulum</a><a class="gizle" href="https://tamstudiens.github.io/">TAM Studiens</a><a class="gizle" href="https://satranchane.github.io/">SatrançHane</a></nav>
-</header>
-<main>
-  <section class="giris kap" id="indir">
+<header class="ust"><div class="kap">
+  <a class="marka" href="./"><img src="simge.svg" alt="" width="40" height="40">TAM Central</a>
+  <nav aria-label="Menü"><a href="#oyunlar">Oyunlar</a><a href="#indir">İndir</a><a class="gizle" href="#kurulum">Kurulum</a><a class="gizle" href="https://tamstudiens.github.io/">TAM Studiens</a><a class="gizle" href="https://satranchane.github.io/">SatrançHane</a></nav>
+</div></header>
+<main id="ana">
+  <h1 class="okunur">TAM Central: oyunlarımızın hepsi tek uygulamada</h1>
+  <section class="vitrin" id="vitrin" aria-roledescription="vitrin" aria-label="Oyunlarımızdan seçmeler">
+    <div class="sahne" id="sahne"><img src="resim/oyun/market.webp" alt="" class="acik"></div>
+    <div class="kap yazi" id="yazi"><h2>TAM Central</h2><p>Oyunlarımızın hepsi tek uygulamada.</p>
+      <div class="satir"><a class="dugme ana" href="#indir">TAM Central'ı indir</a></div></div>
+    <div class="kap serit" id="serit"></div>
+  </section>
+
+  <section class="kap" id="oyunlar">
+    <h2>Bütün oyunlar</h2>
+    <div id="liste"><p class="not">Oyunlar yükleniyor.</p></div>
+    <noscript><p class="not">Oyun listesini görmek için tarayıcında JavaScript'i aç.</p></noscript>
+  </section>
+
+  <section class="indir" id="indir"><div class="kap">
     <div class="sol">
-      <h1>Oyunlarımızın hepsi tek uygulamada</h1>
+      <h2 id="indirBaslik">Oyunlarımızın hepsi tek uygulamada</h2>
       <p id="aciklama">TAM Central'ı indir, oyunlarımızı oradan kur, güncelle ve oyna. TAM Studiens hesabın burada da geçerli.</p>
       <div class="indirme" id="dugmeler">
         <a class="dugme ana" data-pc href="indir/TAM-Central.exe" download>Windows için indir</a>
@@ -32,14 +46,8 @@
       </div>
       <p class="not" id="not">Windows 10 ve 11, 64 bit.</p>
     </div>
-    <img class="ekran" src="resim/uygulama.webp" width="1920" height="1200" alt="TAM Central uygulamasının vitrin ekranı: üstte Market Simulator, altında diğer oyunlar">
-  </section>
-
-  <section class="kap" id="oyunlar">
-    <h2>Oyunlar</h2>
-    <div id="liste"><p class="not">Oyunlar yükleniyor.</p></div>
-    <noscript><p class="not">Oyun listesini görmek için tarayıcında JavaScript'i aç.</p></noscript>
-  </section>
+    <img class="ekran" src="resim/uygulama.webp" width="1920" height="1200" loading="lazy" alt="TAM Central uygulamasının vitrin ekranı: üstte Market Simulator, altında diğer oyunlar">
+  </div></section>
 
   <section class="kap" id="kurulum">
     <h2>Kurulum</h2>
@@ -67,6 +75,7 @@
     <a class="satranc" href="https://satranchane.github.io/"><b>SatrançHane</b><span>Bot, bulmaca ve arkadaşınla satranç</span></a>
   </section>
 </main>
+<main id="oyunSayfa" hidden tabindex="-1"></main>
 <footer class="kap">© 2026 TAM Studiens</footer>
 <script src="site.js"></script>
 </body>
